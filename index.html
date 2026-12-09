@@ -1,0 +1,3101 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ARABIC CREATOR STUDIO PRO — Developed by Shautuna Studio</title>
+  <meta name="theme-color" content="#064E3B" />
+  <meta name="author" content="Shautuna Studio" />
+  <meta name="description" content="Studio pengolah dan desain teks Arab profesional untuk kreator Muslim. Dikembangkan dan dilisensikan oleh Shautuna Studio." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Google Fonts: Arabic Calligraphy & Modern Latin Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa+Ink:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Changa:wght@400;600;700;800&family=El+Messiri:wght@400;600;700&family=Gulzar&family=Harmattan:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Kufam:ital,wght@0,400;0,700;1,400&family=Lalezar&family=Lateef:wght@400;600;700&family=Lemonada:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Markazi+Text:wght@400;600;700&family=Mirza:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:ital,wght@0,400;0,600;1,400&family=Qahiri&family=Rakkas&family=Readex+Pro:wght@400;600;700&family=Reem+Kufi+Fun:wght@400;600;700&family=Reem+Kufi:wght@400;600;700&family=Scheherazade+New:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Pola Checkerboard Transparan */
+    .bg-checkerboard {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    .bg-checkerboard-dark {
+      background-color: #1e293b;
+      background-image:
+        linear-gradient(45deg, #334155 25%, transparent 25%),
+        linear-gradient(-45deg, #334155 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #334155 75%),
+        linear-gradient(-45deg, transparent 75%, #334155 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    /* Scrollbar Kustom Halus */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Range Slider Styling */
+    input[type="range"] {
+      accent-color: #047857;
+    }
+
+    /* =====================================================================
+       STUDIO AESTHETIC THEMES (ROYAL EMERALD, MIDNIGHT DARK, DESERT SAND, SAPPHIRE)
+       ===================================================================== */
+    body.theme-midnight {
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    body.theme-midnight #left-sidebar,
+    body.theme-midnight #view-editor > div:first-child,
+    body.theme-midnight .bg-white {
+      background-color: #111827 !important;
+      color: #f1f5f9;
+      border-color: #1f2937 !important;
+    }
+    body.theme-midnight .bg-slate-50,
+    body.theme-midnight .bg-slate-50\/90,
+    body.theme-midnight .bg-slate-50\/70,
+    body.theme-midnight .bg-slate-100 {
+      background-color: #1e293b !important;
+      color: #e2e8f0;
+      border-color: #334155 !important;
+    }
+    body.theme-midnight .text-slate-900,
+    body.theme-midnight .text-slate-800,
+    body.theme-midnight .text-emerald-950 {
+      color: #f8fafc !important;
+    }
+    body.theme-midnight .text-slate-700,
+    body.theme-midnight .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    body.theme-midnight input:not([type="color"]):not([type="range"]),
+    body.theme-midnight textarea,
+    body.theme-midnight select {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #334155 !important;
+    }
+    body.theme-midnight nav.lg\:hidden {
+      background-color: #111827 !important;
+      border-color: #1f2937 !important;
+    }
+
+    body.theme-sand {
+      background-color: #faf6f0;
+      color: #292524;
+    }
+    body.theme-sand #app-shell > header {
+      background: linear-gradient(to right, #3f2e21, #5c4028, #3f2e21) !important;
+      border-color: #78553a !important;
+    }
+    body.theme-sand #left-sidebar,
+    body.theme-sand #view-editor > div:first-child,
+    body.theme-sand .bg-white {
+      background-color: #fffdf9 !important;
+      border-color: #e7dccb !important;
+    }
+    body.theme-sand .bg-slate-50,
+    body.theme-sand .bg-slate-50\/90,
+    body.theme-sand .bg-slate-50\/70 {
+      background-color: #f5efe6 !important;
+      border-color: #e7dccb !important;
+    }
+
+    body.theme-sapphire {
+      background-color: #f1f5fb;
+    }
+    body.theme-sapphire #app-shell > header {
+      background: linear-gradient(to right, #0f172a, #1e3a8a, #0f172a) !important;
+      border-color: #1d4ed8 !important;
+    }
+  </style>
+</head>
+<body class="theme-emerald min-h-screen xl:h-screen xl:overflow-hidden flex flex-col bg-slate-50 text-slate-900 transition-colors duration-200">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="fixed top-4 right-4 z-50 translate-x-full opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-emerald-950 text-white border border-amber-400/50 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3 max-w-xs">
+      <div class="w-8 h-8 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-sparkles text-xs"></i>
+      </div>
+      <div>
+        <h4 id="toast-title" class="text-xs font-extrabold text-amber-300">Notifikasi</h4>
+        <p id="toast-msg" class="text-[11px] text-emerald-100 leading-snug">Pesan sistem</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFICIAL LICENSE MODAL (SHAUTUNA STUDIO) -->
+  <div id="license-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full border border-amber-400/50 shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 p-5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold text-lg">
+            <i class="fa-solid fa-certificate"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-amber-300">Sertifikat Lisensi Resmi</h3>
+            <p class="text-[11px] text-emerald-200">ARABIC CREATOR STUDIO PRO</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleLicenseModal(false)" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-3 text-xs text-slate-700 leading-relaxed">
+        <p>Aplikasi <strong>ARABIC CREATOR STUDIO PRO</strong> dikembangkan dan dilisensikan secara resmi oleh <strong>Shautuna Studio</strong> (© 2026).</p>
+        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1 text-[11px]">
+          <p class="font-bold text-emerald-950"><i class="fa-solid fa-check text-emerald-700 mr-1"></i> Bebas Watermark & Komersial untuk Kreator Muslim</p>
+          <p class="text-emerald-800">Seluruh hasil ekspor PNG transparan 1080p/2K/4K dapat digunakan bebas untuk konten dakwah, poster, YouTube, Reels, dan TikTok.</p>
+        </div>
+        <button type="button" onclick="toggleLicenseModal(false)" class="w-full py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-amber-300 font-extrabold text-xs transition">
+          Tutup Sertifikat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="flex-1 flex flex-col min-h-0 xl:h-full xl:overflow-hidden">
+    <header class="h-16 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 border-b border-emerald-800 px-4 flex items-center justify-between shrink-0 z-30">
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleMobileSidebar()" class="lg:hidden w-9 h-9 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 flex items-center justify-center text-white">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <!-- Desktop Collapse Sidebar Toggle -->
+        <button onclick="toggleDesktopSidebar()" title="Perkecil/Perluas Menu Samping" class="hidden lg:flex w-9 h-9 rounded-xl bg-emerald-800/70 hover:bg-emerald-700 items-center justify-center text-emerald-200 transition">
+          <i id="desktop-collapse-icon" class="fa-solid fa-angles-left text-xs"></i>
+        </button>
+
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('editor')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-emerald-950 font-bold text-xl shadow-lg border border-amber-200/60" style="font-family: 'Amiri', serif;">
+            ض
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-extrabold text-sm sm:text-base tracking-wide text-white">ARABIC CREATOR STUDIO <span class="text-amber-400">PRO</span></h1>
+              <span onclick="event.stopPropagation(); toggleLicenseModal(true)" title="Klik untuk melihat lisensi resmi" class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[10px] font-bold hover:bg-amber-400/25 transition">
+                <i class="fa-solid fa-shield-halved text-[9px]"></i> by Shautuna Studio
+              </span>
+            </div>
+            <p class="text-[11px] text-emerald-200/90 hidden sm:block">Create Beautiful Arabic. Inspire The Ummah.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Header -->
+      <div class="flex items-center gap-2">
+        <!-- Quick Tutorial Button -->
+        <button type="button" onclick="toggleTutorialModal(true)" title="Panduan Cara Penggunaan Aplikasi"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-emerald-100 hover:text-amber-300 text-xs font-bold transition">
+          <i class="fa-solid fa-circle-question text-amber-300"></i>
+          <span class="hidden md:inline">Panduan</span>
+        </button>
+
+        <!-- Quick Theme Selector -->
+        <div class="relative flex items-center bg-white/10 border border-white/15 rounded-xl px-2 py-1.5 gap-1.5" title="Pilih Tema Estetik Studio">
+          <i class="fa-solid fa-swatchbook text-amber-300 text-xs"></i>
+          <select id="header-theme-select" onchange="applyStudioTheme(this.value)" class="bg-transparent text-white text-[11px] font-bold focus:outline-none cursor-pointer pr-1">
+            <option value="emerald" class="text-slate-900">Emerald Gold</option>
+            <option value="midnight" class="text-slate-900">Midnight Dark</option>
+            <option value="sand" class="text-slate-900">Desert Pearl</option>
+            <option value="sapphire" class="text-slate-900">Royal Sapphire</option>
+          </select>
+        </div>
+
+        <button id="pwa-install-btn" onclick="triggerPwaInstall()" class="hidden items-center gap-2 px-3 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-300 border border-amber-400/40 text-xs font-semibold transition">
+          <i class="fa-solid fa-download"></i>
+          <span class="hidden sm:inline">Install App</span>
+        </button>
+
+        <button onclick="exportTransparentPNG()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-emerald-950 font-bold text-xs shadow-lg transition active:scale-95">
+          <i class="fa-solid fa-file-export"></i>
+          <span>PNG Transparan</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- BODY WORKSPACE CONTAINER -->
+    <div class="flex-1 flex relative xl:min-h-0 xl:overflow-hidden">
+
+      <!-- MOBILE SIDEBAR BACKDROP -->
+      <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/50 z-20 hidden lg:hidden backdrop-blur-xs"></div>
+
+      <!-- LEFT NAVIGATION SIDEBAR -->
+      <aside id="left-sidebar"
+        class="fixed lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] xl:static xl:h-full inset-y-0 left-0 z-30 w-64 bg-white border-r border-slate-200 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-all duration-200 ease-in-out pt-16 lg:pt-0 pb-16 lg:pb-0 xl:overflow-y-auto shrink-0">
+
+        <div class="p-3 space-y-1">
+          <p class="sidebar-label px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Studio Workspace</p>
+
+          <button onclick="switchView('home')" data-nav="home" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-900 transition">
+            <i class="fa-solid fa-house w-5 text-center text-emerald-700"></i>
+            <span class="sidebar-label">1. Home Dashboard</span>
+          </button>
+
+          <button onclick="switchView('editor')" data-nav="editor" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold bg-emerald-900 text-white shadow-sm transition">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-pen-nib w-5 text-center text-amber-400"></i>
+              <span class="sidebar-label">2. Arabic Text Editor</span>
+            </span>
+            <span class="sidebar-label text-[9px] px-1.5 py-0.5 rounded bg-amber-400 text-emerald-950 font-extrabold">LIVE</span>
+          </button>
+
+          <button onclick="switchView('fonts')" data-nav="fonts" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-900 transition">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-font w-5 text-center text-emerald-700"></i>
+              <span class="sidebar-label">3. Font Library</span>
+            </span>
+            <span class="sidebar-label text-[10px] font-bold text-slate-400">24+</span>
+          </button>
+
+          <button onclick="switchView('collection')" data-nav="collection" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-900 transition">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-book-open-reader w-5 text-center text-emerald-700"></i>
+              <span class="sidebar-label">4. Koleksi Teks Islami</span>
+            </span>
+            <span class="sidebar-label text-[9px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold">BARU</span>
+          </button>
+
+          <button onclick="switchView('export')" data-nav="export" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-900 transition">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-image w-5 text-center text-emerald-700"></i>
+              <span class="sidebar-label">5. Export Center</span>
+            </span>
+            <span class="sidebar-label text-[10px] font-bold text-amber-600">4K PNG</span>
+          </button>
+
+          <button onclick="switchView('settings')" data-nav="settings" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-900 transition">
+            <i class="fa-solid fa-sliders w-5 text-center text-emerald-700"></i>
+            <span class="sidebar-label">6. Settings & Lisensi</span>
+          </button>
+
+          <button onclick="switchView('tutorial')" data-nav="tutorial" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-900 transition">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-graduation-cap w-5 text-center text-amber-600"></i>
+              <span class="sidebar-label">7. Panduan Penggunaan</span>
+            </span>
+            <span class="sidebar-label text-[9px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-extrabold">GUIDE</span>
+          </button>
+        </div>
+
+        <!-- Sidebar Bottom License Attribution -->
+        <div class="sidebar-label p-3 m-3 rounded-2xl bg-gradient-to-br from-emerald-950 to-emerald-900 text-white border border-emerald-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-amber-400 text-[11px] font-extrabold flex items-center gap-1.5">
+              <i class="fa-solid fa-certificate"></i> Shautuna Studio
+            </span>
+            <button type="button" onclick="toggleLicenseModal(true)" class="text-[10px] text-emerald-200 hover:text-amber-300 underline font-semibold">
+              Lisensi
+            </button>
+          </div>
+          <p class="text-[10px] text-emerald-100/85 leading-relaxed">
+            © 2026 Shautuna Studio. Licensed for Muslim Creators — Tanpa watermark.
+          </p>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT AREA -->
+      <main class="flex-1 min-w-0 flex flex-col pb-20 lg:pb-6 xl:pb-0 xl:h-full xl:overflow-hidden">
+
+        <!-- VIEW 1: HOME DASHBOARD -->
+        <section id="view-home" class="view-section hidden p-4 sm:p-6 max-w-6xl mx-auto w-full space-y-6 xl:h-full xl:overflow-y-auto">
+          <div class="rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white p-6 sm:p-8 shadow-xl border border-emerald-700/60 relative overflow-hidden">
+            <div class="relative z-10 max-w-2xl space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold">
+                  <i class="fa-solid fa-crown"></i> ARABIC CREATOR STUDIO PRO
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-emerald-100 text-xs font-semibold">
+                  <i class="fa-solid fa-code"></i> Developed by Shautuna Studio
+                </span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                Studio Tipografi & Desain Teks Arab Profesional untuk Kreator Muslim
+              </h2>
+              <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed">
+                Tulis teks Arab dengan harakat presisi, pilih dari 24+ font kaligrafi & modern, jelajahi koleksi sholawat, dzikir, doa, dan Asmaul Husna terverifikasi, atur tata letak Arab + Latin + Terjemahan, lalu ekspor PNG transparan 4K tanpa watermark.
+              </p>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <button onclick="switchView('editor')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+                  <i class="fa-solid fa-pen-nib"></i> Buka Arabic Text Editor
+                </button>
+                <button onclick="switchView('collection')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm transition flex items-center gap-2">
+                  <i class="fa-solid fa-book-open-reader"></i> Koleksi Teks Islami
+                </button>
+              </div>
+            </div>
+            <div class="hidden md:block absolute right-8 bottom-2 text-8xl text-amber-400/15 font-bold pointer-events-none" style="font-family: 'Aref Ruqaa', serif;">
+              إبداع
+            </div>
+          </div>
+
+          <!-- Preset Teks Islami Umum -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-sparkles text-amber-500"></i> Mulai Cepat dengan Preset Teks Islami Umum
+              </h3>
+              <button onclick="switchView('collection')" class="text-xs font-bold text-emerald-800 hover:underline">Lihat Semua Koleksi →</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="quick-presets-grid">
+              <!-- Diisi otomatis via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: ARABIC TEXT EDITOR (PANEL PENGATURAN KIRI + LIVE PREVIEW RINGKAS KANAN) -->
+        <section id="view-editor" class="view-section flex-1 flex flex-col xl:flex-row xl:h-full xl:overflow-hidden">
+
+          <!-- KOLOM KIRI: MENU PENGATURAN TEKS & VISUAL (SCROLL INDEPENDEN DI DESKTOP) -->
+          <div class="order-2 xl:order-1 w-full xl:w-[415px] 2xl:w-[445px] bg-white border-t xl:border-t-0 xl:border-r border-slate-200 flex flex-col xl:h-full xl:overflow-hidden shrink-0">
+
+            <!-- Tab Navigasi Pengaturan -->
+            <div class="grid grid-cols-6 border-b border-slate-200 bg-slate-50/90 p-1.5 gap-1 shrink-0">
+              <button onclick="switchInspectorTab('text')" data-itab="text" class="itab-btn py-2 px-1 rounded-xl text-[10px] font-bold bg-emerald-900 text-white shadow-xs flex flex-col items-center justify-center gap-0.5 transition">
+                <i class="fa-solid fa-pen-to-square"></i> <span>Teks</span>
+              </button>
+              <button onclick="switchInspectorTab('lyrics')" data-itab="lyrics" class="itab-btn py-2 px-1 rounded-xl text-[10px] font-semibold text-slate-600 hover:bg-white flex flex-col items-center justify-center gap-0.5 transition">
+                <i class="fa-solid fa-list-ol text-amber-600"></i> <span>Bait/AI</span>
+              </button>
+              <button onclick="switchInspectorTab('typo')" data-itab="typo" class="itab-btn py-2 px-1 rounded-xl text-[10px] font-semibold text-slate-600 hover:bg-white flex flex-col items-center justify-center gap-0.5 transition">
+                <i class="fa-solid fa-font"></i> <span>Font</span>
+              </button>
+              <button onclick="switchInspectorTab('color')" data-itab="color" class="itab-btn py-2 px-1 rounded-xl text-[10px] font-semibold text-slate-600 hover:bg-white flex flex-col items-center justify-center gap-0.5 transition">
+                <i class="fa-solid fa-palette"></i> <span>Warna</span>
+              </button>
+              <button onclick="switchInspectorTab('effects')" data-itab="effects" class="itab-btn py-2 px-1 rounded-xl text-[10px] font-semibold text-slate-600 hover:bg-white flex flex-col items-center justify-center gap-0.5 transition">
+                <i class="fa-solid fa-wand-sparkles"></i> <span>Efek</span>
+              </button>
+              <button onclick="switchInspectorTab('export')" data-itab="export" class="itab-btn py-2 px-1 rounded-xl text-[10px] font-semibold text-slate-600 hover:bg-white flex flex-col items-center justify-center gap-0.5 transition">
+                <i class="fa-solid fa-download"></i> <span>PNG</span>
+              </button>
+            </div>
+
+            <!-- Isi Panel Pengaturan (Scrollable Terpisah) -->
+            <div class="flex-1 xl:overflow-y-auto p-4 space-y-5">
+
+              <!-- TAB: PASTE LIRIK / DZIKIR MASSAL & PEMBAGI PER BARIS (SMART + AI) -->
+              <div id="itab-lyrics" class="itab-panel hidden space-y-4">
+                <div class="p-3 rounded-2xl bg-gradient-to-r from-emerald-950 to-emerald-900 text-white space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
+                      <i class="fa-solid fa-wand-magic-sparkles"></i> Pemecah Lirik Sholawat & Dzikir
+                    </span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 font-bold">Auto + AI</span>
+                  </div>
+                  <p class="text-[11px] text-emerald-100/90 leading-relaxed">
+                    Tempel seluruh teks lirik sholawat, dzikir, atau doa sekaligus. Sistem akan membaginya otomatis per baris/slide untuk konten video & poster.
+                  </p>
+                </div>
+
+                <!-- Kotak Paste Lirik Keseluruhan -->
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <label class="text-[11px] font-bold text-slate-700">Tempel Seluruh Teks di Sini</label>
+                    <button type="button" onclick="loadSampleSholawatBulk()" class="text-[10px] font-bold text-amber-700 hover:underline">
+                      Isi Contoh Lirik Sholawat
+                    </button>
+                  </div>
+                  <textarea id="bulk-lyrics-input" rows="6"
+                    placeholder="Tempel seluruh lirik sholawat atau bacaan dzikir di sini...&#10;Bisa teks Arab saja, atau gabungan Arab + Latin + Terjemahan per bait."
+                    class="w-full rounded-2xl border-2 border-slate-200 focus:border-emerald-700 bg-slate-50/70 px-3 py-2.5 text-xs text-slate-800 focus:outline-none leading-relaxed"></textarea>
+                </div>
+
+                <!-- Pengaturan Mode Pembagian -->
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1">Mode Struktur Teks</label>
+                    <select id="bulk-parse-mode" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-[11px] font-semibold text-slate-700">
+                      <option value="auto" selected>Deteksi Otomatis (Arab/Latin/Arti)</option>
+                      <option value="arabic-lines">1 Baris = 1 Slide Arab</option>
+                      <option value="triplet">Pola 3 Baris (Arab + Latin + Arti)</option>
+                      <option value="pair">Pola 2 Baris (Arab + Arti/Latin)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1">Gaya Pemotongan AI</label>
+                    <select id="ai-split-style" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-[11px] font-semibold text-slate-700">
+                      <option value="reels" selected>Video Reels / TikTok (Pendek)</option>
+                      <option value="bait">Per Bait / Qasidah (Seimbang)</option>
+                      <option value="dzikir">Bacaan Dzikir (Per Kalimat)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Tombol Eksekusi Pembagian -->
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="splitBulkTextSmart()"
+                    class="py-2.5 px-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-solid fa-scissors"></i>
+                    <span>Bagi Per Baris</span>
+                  </button>
+
+                  <button type="button" id="btn-ai-split" onclick="splitBulkTextWithAI()"
+                    class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-emerald-950 font-extrabold text-xs shadow-xs flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span id="btn-ai-split-label">AI Bagi Lirik</span>
+                  </button>
+                </div>
+
+                <hr class="border-slate-200" />
+
+                <!-- Daftar Kartu Baris / Slide Hasil Pemisahan -->
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold text-emerald-950 uppercase tracking-wider">
+                      Daftar Baris (<span id="slide-count-badge">0</span> Slide)
+                    </span>
+                    <button type="button" id="btn-export-all-slides" onclick="exportAllSlidesPNG()" class="hidden px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-[10px] font-extrabold flex items-center gap-1 transition">
+                      <i class="fa-solid fa-images"></i> Unduh Semua PNG
+                    </button>
+                  </div>
+
+                  <div id="slides-list-container" class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
+                    <div class="p-4 rounded-2xl border border-dashed border-slate-300 text-center text-[11px] text-slate-400">
+                      Belum ada daftar bait. Tempel teks di atas lalu klik <strong>Bagi Per Baris</strong> atau <strong>AI Bagi Lirik</strong>.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 0: PENGATURAN TEKS & TATA LETAK ARAB + LATIN -->
+              <div id="itab-text" class="itab-panel space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="text-xs font-extrabold text-emerald-950 uppercase tracking-wider flex items-center gap-1.5">
+                    <i class="fa-solid fa-keyboard text-amber-500"></i> Pengaturan Isi & Layout
+                  </label>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="toggleVirtualKeyboard()" class="px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-[11px] font-bold flex items-center gap-1 transition">
+                      <i class="fa-solid fa-keyboard"></i>
+                      <span id="vk-toggle-label">Keyboard Arab</span>
+                    </button>
+                    <button type="button" onclick="clearAllTexts()" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 text-[11px] font-semibold transition" title="Bersihkan Semua Teks">
+                      <i class="fa-solid fa-eraser"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Pilihan Tata Letak Arabic + Latin Designer -->
+                <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block">Tata Letak Arabic + Latin Designer:</span>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <button type="button" onclick="setCompositionLayout('stacked')" data-layout="stacked" class="layout-btn py-1.5 px-2 rounded-xl text-[10px] font-bold bg-emerald-900 text-white shadow-xs">
+                      Atas – Bawah
+                    </button>
+                    <button type="button" onclick="setCompositionLayout('two-column')" data-layout="two-column" class="layout-btn py-1.5 px-2 rounded-xl text-[10px] font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50">
+                      Dua Kolom
+                    </button>
+                    <button type="button" onclick="setCompositionLayout('arabic-only')" data-layout="arabic-only" class="layout-btn py-1.5 px-2 rounded-xl text-[10px] font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50">
+                      Arab Saja
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Input Utama Teks Arab (RTL) -->
+                <div>
+                  <div class="flex justify-between items-center mb-1">
+                    <label class="text-[11px] font-bold text-slate-600">Teks Arab (RTL Otomatis)</label>
+                    <button type="button" onclick="switchView('collection')" class="text-[10px] text-amber-700 hover:underline font-bold">
+                      + Pilih dari Koleksi Islami
+                    </button>
+                  </div>
+                  <textarea id="arabic-input" dir="rtl" lang="ar" rows="3" oninput="updateStateFromUI()"
+                    placeholder="اكتب النص العربي هنا..."
+                    class="w-full rounded-2xl border-2 border-emerald-200 focus:border-emerald-700 bg-emerald-50/30 px-3.5 py-2.5 text-right text-2xl font-bold text-slate-900 focus:outline-none leading-relaxed"
+                    style="font-family: 'Amiri', serif;">اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ</textarea>
+                </div>
+
+                <!-- Baris Cepat Harakat & Tanda Baca Arab -->
+                <div class="space-y-1.5">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Sisipkan Harakat & Simbol Islami:</span>
+                  <div id="harakat-bar" class="flex flex-wrap gap-1.5" dir="rtl">
+                    <!-- Diisi via JS -->
+                  </div>
+                </div>
+
+                <!-- Virtual Arabic Keyboard (Collapsible) -->
+                <div id="virtual-keyboard-box" class="hidden p-2.5 rounded-2xl bg-slate-100 border border-slate-200 space-y-1.5" dir="rtl">
+                  <!-- Diisi via JS -->
+                </div>
+
+                <hr class="border-slate-200" />
+
+                <!-- Input Transliterasi Latin -->
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="text-[11px] font-bold text-slate-600">Transliterasi / Teks Latin</label>
+                    <label class="inline-flex items-center gap-1 cursor-pointer">
+                      <input type="checkbox" id="show-latin-quick" checked onchange="syncTextVisibilityToggles('latin', this.checked)" class="rounded text-emerald-700 focus:ring-emerald-600" />
+                      <span class="text-[10px] font-bold text-slate-500">Tampilkan</span>
+                    </label>
+                  </div>
+                  <input type="text" id="latin-input" oninput="updateStateFromUI()"
+                    value="Allahumma sholli 'ala Sayyidina Muhammad"
+                    placeholder="Masukkan teks Latin..."
+                    class="w-full rounded-xl border border-slate-300 focus:border-emerald-600 px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none" />
+                </div>
+
+                <!-- Input Kolom Terjemahan -->
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="text-[11px] font-bold text-slate-600">Kolom Terjemahan / Arti</label>
+                    <label class="inline-flex items-center gap-1 cursor-pointer">
+                      <input type="checkbox" id="show-trans-quick" checked onchange="syncTextVisibilityToggles('trans', this.checked)" class="rounded text-emerald-700 focus:ring-emerald-600" />
+                      <span class="text-[10px] font-bold text-slate-500">Tampilkan</span>
+                    </label>
+                  </div>
+                  <textarea id="translation-input" rows="3" oninput="updateStateFromUI()"
+                    placeholder="Masukkan terjemahan atau keterangan..."
+                    class="w-full rounded-xl border border-slate-300 focus:border-emerald-600 px-3 py-2 text-xs text-slate-800 focus:outline-none leading-relaxed">"Ya Allah, limpahkanlah rahmat dan keselamatan kepada junjungan kami Nabi Muhammad."</textarea>
+                </div>
+              </div>
+
+              <!-- TAB 1: TIPOGRAFI (ARAB, LATIN & TERJEMAHAN) -->
+              <div id="itab-typo" class="itab-panel hidden space-y-5">
+                <!-- Pengaturan Font Arab -->
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <label class="text-xs font-extrabold text-emerald-950 uppercase tracking-wider">1. Tipografi Arab</label>
+                    <button type="button" onclick="switchView('fonts')" class="text-[11px] font-bold text-amber-600 hover:underline">Lihat Katalog Font →</button>
+                  </div>
+
+                  <select id="arabic-font-select" onchange="updateStateFromUI()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-700">
+                    <!-- Diisi via JS -->
+                  </select>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <div class="flex justify-between text-[11px] mb-1">
+                        <span class="font-semibold text-slate-600">Ukuran Arab</span>
+                        <span id="val-arabic-size" class="font-bold text-emerald-800">96px</span>
+                      </div>
+                      <input type="range" id="arabic-size" min="36" max="220" value="96" oninput="updateStateFromUI()" class="w-full" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-[11px] mb-1">
+                        <span class="font-semibold text-slate-600">Ketebalan</span>
+                        <span id="val-arabic-weight" class="font-bold text-emerald-800">700</span>
+                      </div>
+                      <select id="arabic-weight" onchange="updateStateFromUI()" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-semibold">
+                        <option value="400">Regular (400)</option>
+                        <option value="600">SemiBold (600)</option>
+                        <option value="700" selected>Bold (700)</option>
+                        <option value="800">ExtraBold (800)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <div class="flex justify-between text-[11px] mb-1">
+                        <span class="font-semibold text-slate-600">Jarak Baris</span>
+                        <span id="val-line-height" class="font-bold text-emerald-800">1.65</span>
+                      </div>
+                      <input type="range" id="arabic-line-height" min="1.1" max="2.6" step="0.05" value="1.65" oninput="updateStateFromUI()" class="w-full" />
+                    </div>
+                    <div>
+                      <span class="block text-[11px] font-semibold text-slate-600 mb-1">Perataan (Align)</span>
+                      <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
+                        <button type="button" onclick="setTextAlign('right')" data-align="right" class="align-btn py-1 rounded-lg text-xs text-slate-600 hover:bg-white"><i class="fa-solid fa-align-right"></i></button>
+                        <button type="button" onclick="setTextAlign('center')" data-align="center" class="align-btn py-1 rounded-lg text-xs bg-white text-emerald-900 font-bold shadow-xs"><i class="fa-solid fa-align-center"></i></button>
+                        <button type="button" onclick="setTextAlign('left')" data-align="left" class="align-btn py-1 rounded-lg text-xs text-slate-600 hover:bg-white"><i class="fa-solid fa-align-left"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr class="border-slate-200" />
+
+                <!-- Pengaturan Font Latin -->
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <label class="text-xs font-extrabold text-emerald-950 uppercase tracking-wider">2. Tipografi Latin</label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                      <input type="checkbox" id="show-latin-toggle" checked onchange="updateStateFromUI()" class="rounded text-emerald-700 focus:ring-emerald-600" />
+                      <span class="text-[11px] font-semibold text-slate-600">Tampilkan</span>
+                    </label>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">Font Latin</label>
+                      <select id="latin-font-select" onchange="updateStateFromUI()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-semibold">
+                        <option value="Inter">Inter</option>
+                        <option value="Poppins">Poppins</option>
+                        <option value="Montserrat">Montserrat</option>
+                        <option value="Lora">Lora</option>
+                        <option value="Playfair Display">Playfair Display</option>
+                      </select>
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-[11px] mb-1">
+                        <span class="font-semibold text-slate-600">Ukuran Latin</span>
+                        <span id="val-latin-size" class="font-bold text-emerald-800">26px</span>
+                      </div>
+                      <input type="range" id="latin-size" min="14" max="72" value="26" oninput="updateStateFromUI()" class="w-full" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <div class="flex justify-between text-[11px] mb-1">
+                        <span class="font-semibold text-slate-600">Spasi Huruf</span>
+                        <span id="val-latin-spacing" class="font-bold text-emerald-800">1px</span>
+                      </div>
+                      <input type="range" id="latin-spacing" min="0" max="10" step="0.5" value="1" oninput="updateStateFromUI()" class="w-full" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-[11px] mb-1">
+                        <span class="font-semibold text-slate-600">Jarak dari Arab</span>
+                        <span id="val-latin-gap" class="font-bold text-emerald-800">22px</span>
+                      </div>
+                      <input type="range" id="latin-gap" min="4" max="80" value="22" oninput="updateStateFromUI()" class="w-full" />
+                    </div>
+                  </div>
+                </div>
+
+                <hr class="border-slate-200" />
+
+                <!-- Pengaturan Font Kolom Terjemahan Kustom -->
+                <div class="space-y-3 bg-emerald-50/60 p-3.5 rounded-2xl border border-emerald-200/80">
+                  <div class="flex items-center justify-between">
+                    <label class="text-xs font-extrabold text-emerald-950 uppercase tracking-wider flex items-center gap-1.5">
+                      <i class="fa-solid fa-language text-emerald-700"></i> 3. Kolom Terjemahan
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                      <input type="checkbox" id="show-trans-toggle" checked onchange="updateStateFromUI()" class="rounded text-emerald-700 focus:ring-emerald-600" />
+                      <span class="text-[11px] font-bold text-emerald-800">Aktif</span>
+                    </label>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">Font Terjemahan</label>
+                      <select id="trans-font-select" onchange="updateStateFromUI()" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
+                        <option value="Inter">Inter (Sans)</option>
+                        <option value="Poppins">Poppins</option>
+                        <option value="Montserrat">Montserrat</option>
+                        <option value="Lora" selected>Lora (Serif)</option>
+                        <option value="Playfair Display">Playfair Display</option>
+                        <option value="Amiri">Amiri</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">Gaya Huruf</label>
+                      <select id="trans-style-select" onchange="updateStateFromUI()" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
+                        <option value="normal">Normal</option>
+                        <option value="italic" selected>Italic (Miring)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <div class="flex justify-between text-[11px] mb-1">
+                        <span class="font-semibold text-slate-600">Ukuran Arti</span>
+                        <span id="val-trans-size" class="font-bold text-emerald-800">22px</span>
+                      </div>
+                      <input type="range" id="trans-size" min="14" max="64" value="22" oninput="updateStateFromUI()" class="w-full" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-[11px] mb-1">
+                        <span class="font-semibold text-slate-600">Jarak Atas</span>
+                        <span id="val-trans-gap" class="font-bold text-emerald-800">16px</span>
+                      </div>
+                      <input type="range" id="trans-gap" min="4" max="70" value="16" oninput="updateStateFromUI()" class="w-full" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-[11px] mb-1">
+                      <span class="font-semibold text-slate-600">Lebar Maksimal Paragraf</span>
+                      <span id="val-trans-width" class="font-bold text-emerald-800">82%</span>
+                    </div>
+                    <input type="range" id="trans-max-width" min="50" max="96" value="82" oninput="updateStateFromUI()" class="w-full" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 2: WARNA & METALIK -->
+              <div id="itab-color" class="itab-panel hidden space-y-4">
+                <div>
+                  <label class="block text-xs font-extrabold text-emerald-950 uppercase tracking-wider mb-2">Preset Warna Mewah</label>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="applyColorPreset('gold')" class="p-2.5 rounded-xl border border-amber-300 bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 text-emerald-950 font-extrabold text-xs shadow-xs flex items-center gap-2">
+                      <i class="fa-solid fa-crown"></i> Gold Metallic
+                    </button>
+                    <button type="button" onclick="applyColorPreset('silver')" class="p-2.5 rounded-xl border border-slate-300 bg-gradient-to-r from-slate-200 via-slate-400 to-slate-500 text-slate-900 font-extrabold text-xs shadow-xs flex items-center gap-2">
+                      <i class="fa-solid fa-gem"></i> Silver Metallic
+                    </button>
+                    <button type="button" onclick="applyColorPreset('emerald')" class="p-2.5 rounded-xl bg-emerald-800 text-white font-bold text-xs flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-full bg-emerald-400"></span> Emerald Green
+                    </button>
+                    <button type="button" onclick="applyColorPreset('royal')" class="p-2.5 rounded-xl bg-blue-900 text-white font-bold text-xs flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-full bg-blue-400"></span> Royal Blue
+                    </button>
+                    <button type="button" onclick="applyColorPreset('white')" class="p-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-xs flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-full border border-slate-400 bg-white"></span> Pure White
+                    </button>
+                    <button type="button" onclick="applyColorPreset('black')" class="p-2.5 rounded-xl bg-slate-950 text-white font-bold text-xs flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-full bg-slate-600"></span> Deep Black
+                    </button>
+                    <button type="button" onclick="applyColorPreset('gradient-eg')" class="col-span-2 p-2.5 rounded-xl bg-gradient-to-r from-emerald-700 to-amber-500 text-white font-bold text-xs flex items-center justify-center gap-2">
+                      <i class="fa-solid fa-fill-drip"></i> Gradient Emerald → Gold
+                    </button>
+                  </div>
+                </div>
+
+                <hr class="border-slate-200" />
+
+                <!-- Kustom Warna Teks Arab -->
+                <div class="space-y-3">
+                  <label class="block text-xs font-extrabold text-emerald-950 uppercase tracking-wider">Kustom Warna Teks Arab</label>
+
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mode Pewarnaan</label>
+                    <select id="fill-mode" onchange="updateStateFromUI()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold">
+                      <option value="solid">Solid Color (Warna Tunggal)</option>
+                      <option value="gradient">Linear Gradient (2 Warna)</option>
+                      <option value="gold-metallic" selected>Gold Metallic Shader</option>
+                      <option value="silver-metallic">Silver Metallic Shader</option>
+                    </select>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">Warna Utama Arab</label>
+                      <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-xl p-1.5">
+                        <input type="color" id="color-primary" value="#D97706" onchange="updateStateFromUI()" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent" />
+                        <span id="hex-primary" class="text-[11px] font-mono font-bold text-slate-700">#D97706</span>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">Warna Kedua Gradient</label>
+                      <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-xl p-1.5">
+                        <input type="color" id="color-secondary" value="#064E3B" onchange="updateStateFromUI()" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent" />
+                        <span id="hex-secondary" class="text-[11px] font-mono font-bold text-slate-700">#064E3B</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr class="border-slate-200" />
+
+                <!-- Warna Latin & Terjemahan Terpisah -->
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Warna Teks Latin</label>
+                    <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-xl p-1.5">
+                      <input type="color" id="latin-color" value="#064E3B" onchange="updateStateFromUI()" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent" />
+                      <span id="hex-latin" class="text-[11px] font-mono font-bold text-slate-700">#064E3B</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Warna Terjemahan</label>
+                    <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-xl p-1.5">
+                      <input type="color" id="trans-color" value="#334155" onchange="updateStateFromUI()" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent" />
+                      <span id="hex-trans" class="text-[11px] font-mono font-bold text-slate-700">#334155</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 3: EFEK VISUAL & 3D -->
+              <div id="itab-effects" class="itab-panel hidden space-y-4">
+                <!-- Stroke / Outline -->
+                <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-slate-800">Stroke / Outline</span>
+                    <input type="checkbox" id="fx-stroke-on" onchange="updateStateFromUI()" class="rounded text-emerald-700" />
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 items-center">
+                    <div>
+                      <span class="text-[10px] text-slate-500 block">Ketebalan (<span id="val-stroke-w">3px</span>)</span>
+                      <input type="range" id="fx-stroke-width" min="1" max="18" value="3" oninput="updateStateFromUI()" class="w-full" />
+                    </div>
+                    <div>
+                      <span class="text-[10px] text-slate-500 block">Warna Garis</span>
+                      <input type="color" id="fx-stroke-color" value="#064E3B" onchange="updateStateFromUI()" class="w-full h-7 rounded cursor-pointer border border-slate-300" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Drop Shadow -->
+                <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-slate-800">Drop Shadow</span>
+                    <input type="checkbox" id="fx-shadow-on" checked onchange="updateStateFromUI()" class="rounded text-emerald-700" />
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 items-center">
+                    <div>
+                      <span class="text-[10px] text-slate-500 block">Blur (<span id="val-shadow-blur">12</span>)</span>
+                      <input type="range" id="fx-shadow-blur" min="0" max="45" value="12" oninput="updateStateFromUI()" class="w-full" />
+                    </div>
+                    <div>
+                      <span class="text-[10px] text-slate-500 block">Jarak Y (<span id="val-shadow-y">6</span>)</span>
+                      <input type="range" id="fx-shadow-y" min="-25" max="35" value="6" oninput="updateStateFromUI()" class="w-full" />
+                    </div>
+                    <div>
+                      <span class="text-[10px] text-slate-500 block">Warna</span>
+                      <input type="color" id="fx-shadow-color" value="#000000" onchange="updateStateFromUI()" class="w-full h-7 rounded cursor-pointer border border-slate-300" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3D Extrude Effect -->
+                <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-slate-800">3D Extrude Depth</span>
+                    <input type="checkbox" id="fx-3d-on" onchange="updateStateFromUI()" class="rounded text-emerald-700" />
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 items-center">
+                    <div>
+                      <span class="text-[10px] text-slate-500 block">Kedalaman (<span id="val-3d-depth">6px</span>)</span>
+                      <input type="range" id="fx-3d-depth" min="2" max="20" value="6" oninput="updateStateFromUI()" class="w-full" />
+                    </div>
+                    <div>
+                      <span class="text-[10px] text-slate-500 block">Warna Sisi 3D</span>
+                      <input type="color" id="fx-3d-color" value="#78350F" onchange="updateStateFromUI()" class="w-full h-7 rounded cursor-pointer border border-slate-300" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Neon / Outer Glow -->
+                <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-slate-800">Neon / Outer Glow</span>
+                    <input type="checkbox" id="fx-glow-on" onchange="updateStateFromUI()" class="rounded text-emerald-700" />
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 items-center">
+                    <div>
+                      <span class="text-[10px] text-slate-500 block">Intensitas (<span id="val-glow-size">24</span>)</span>
+                      <input type="range" id="fx-glow-size" min="5" max="60" value="24" oninput="updateStateFromUI()" class="w-full" />
+                    </div>
+                    <div>
+                      <span class="text-[10px] text-slate-500 block">Warna Cahaya</span>
+                      <input type="color" id="fx-glow-color" value="#FBBF24" onchange="updateStateFromUI()" class="w-full h-7 rounded cursor-pointer border border-slate-300" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Emboss / Bevel Highlight -->
+                <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between">
+                  <div>
+                    <span class="text-xs font-extrabold text-slate-800 block">Emboss & Bevel Highlight</span>
+                    <span class="text-[10px] text-slate-500">Kilau tepi atas halus (tanpa artefak sambungan)</span>
+                  </div>
+                  <input type="checkbox" id="fx-emboss-on" onchange="updateStateFromUI()" class="rounded text-emerald-700" />
+                </div>
+              </div>
+
+              <!-- TAB 4: EXPORT PNG TRANSPARAN -->
+              <div id="itab-export" class="itab-panel hidden space-y-4">
+                <div class="p-3.5 rounded-2xl bg-emerald-950 text-white space-y-1">
+                  <div class="flex items-center gap-2 text-amber-400 text-xs font-bold">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>100% Alpha Transparency</span>
+                  </div>
+                  <p class="text-[11px] text-emerald-100/90">Hasil ekspor bersih tanpa latar belakang dan tanpa watermark.</p>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Resolusi Output</label>
+                  <select id="export-resolution" onchange="toggleCustomResInputs(); renderLivePreview();" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800">
+                    <option value="1080p">Full HD 1080p (1920 × 1080 px)</option>
+                    <option value="2k" selected>2K QHD (2560 × 1440 px)</option>
+                    <option value="4k">4K Ultra HD (3840 × 2160 px)</option>
+                    <option value="square-hd">Square Post (2048 × 2048 px)</option>
+                    <option value="custom">Custom Resolution...</option>
+                  </select>
+                </div>
+
+                <div id="custom-res-box" class="hidden grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">Lebar (px)</label>
+                    <input type="number" id="custom-width" value="3000" min="300" max="8000" oninput="renderLivePreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">Tinggi (px)</label>
+                    <input type="number" id="custom-height" value="1500" min="300" max="8000" oninput="renderLivePreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Elemen Teks yang Diekspor</label>
+                  <select id="export-content-mode" onchange="renderLivePreview()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-semibold">
+                    <option value="all" selected>Semua Aktif (Arab + Latin + Terjemahan)</option>
+                    <option value="arabic-trans">Teks Arab + Terjemahan Saja</option>
+                    <option value="arabic-latin">Teks Arab + Latin Saja</option>
+                    <option value="arabic-only">Teks Arab Saja</option>
+                  </select>
+                </div>
+
+                <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50">
+                  <div>
+                    <span class="text-xs font-bold text-slate-800 block">Auto-Fit & Trim Margin</span>
+                    <span class="text-[10px] text-slate-500">Potong ruang kosong otomatis di tepi teks</span>
+                  </div>
+                  <input type="checkbox" id="export-autofit" checked onchange="renderLivePreview()" class="rounded text-emerald-700" />
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1">
+                    <span class="font-bold text-slate-700">Margin Tepi</span>
+                    <span id="val-export-margin" class="font-bold text-emerald-800">48px</span>
+                  </div>
+                  <input type="range" id="export-margin" min="0" max="200" value="48" oninput="document.getElementById('val-export-margin').textContent = this.value + 'px'; renderLivePreview();" class="w-full" />
+                </div>
+
+                <div id="custom-res-box" class="hidden grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">Lebar (px)</label>
+                    <input type="number" id="custom-width" value="3000" min="300" max="8000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">Tinggi (px)</label>
+                    <input type="number" id="custom-height" value="1500" min="300" max="8000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Elemen Teks yang Diekspor</label>
+                  <select id="export-content-mode" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-semibold">
+                    <option value="all" selected>Semua Aktif (Arab + Latin + Terjemahan)</option>
+                    <option value="arabic-trans">Teks Arab + Terjemahan Saja</option>
+                    <option value="arabic-latin">Teks Arab + Latin Saja</option>
+                    <option value="arabic-only">Teks Arab Saja</option>
+                  </select>
+                </div>
+
+                <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50">
+                  <div>
+                    <span class="text-xs font-bold text-slate-800 block">Auto-Fit & Trim Margin</span>
+                    <span class="text-[10px] text-slate-500">Potong ruang kosong otomatis di tepi teks</span>
+                  </div>
+                  <input type="checkbox" id="export-autofit" checked class="rounded text-emerald-700" />
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1">
+                    <span class="font-bold text-slate-700">Margin Tepi</span>
+                    <span id="val-export-margin" class="font-bold text-emerald-800">48px</span>
+                  </div>
+                  <input type="range" id="export-margin" min="0" max="200" value="48" oninput="document.getElementById('val-export-margin').textContent = this.value + 'px'" class="w-full" />
+                </div>
+
+                <button type="button" onclick="exportTransparentPNG()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-800 to-emerald-950 hover:from-emerald-700 hover:to-emerald-900 text-amber-300 font-extrabold text-xs shadow-lg flex items-center justify-center gap-2 transition active:scale-98">
+                  <i class="fa-solid fa-download"></i>
+                  <span>DOWNLOAD PNG TRANSPARAN</span>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: LIVE PREVIEW RINGKAS & PROPORSIONAL -->
+          <div class="order-1 xl:order-2 flex-1 min-w-0 flex flex-col items-center justify-start xl:justify-center xl:h-full xl:overflow-y-auto p-3 sm:p-5">
+
+            <!-- LIVE PREVIEW CANVAS CARD (COMPACT) -->
+            <div class="w-full max-w-2xl bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+              <!-- Toolbar Preview Ringkas -->
+              <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span class="text-[11px] font-bold text-slate-600">Preview WYSIWYG</span>
+                    <span id="preview-dim-badge" class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[9px] font-mono font-bold">2560×1440</span>
+                  </div>
+
+                  <!-- Navigasi Cepat Antar Baris Lirik (Muncul jika daftar baris aktif) -->
+                  <div id="preview-slide-nav" class="hidden items-center gap-1 bg-white border border-slate-200 rounded-lg px-1.5 py-0.5">
+                    <button type="button" onclick="navigateSlide(-1)" title="Baris Sebelumnya" class="w-5 h-5 rounded hover:bg-slate-100 text-slate-700 text-[10px] flex items-center justify-center">
+                      <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <span id="preview-slide-indicator" class="text-[10px] font-extrabold text-emerald-900 px-1">1 / 1</span>
+                    <button type="button" onclick="navigateSlide(1)" title="Baris Berikutnya" class="w-5 h-5 rounded hover:bg-slate-100 text-slate-700 text-[10px] flex items-center justify-center">
+                      <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Pilihan Latar Preview Minimalis -->
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="setPreviewBg('checker-light')" data-pbg="checker-light" title="Transparan Terang" class="pbg-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-900 text-white">Alpha</button>
+                  <button type="button" onclick="setPreviewBg('checker-dark')" data-pbg="checker-dark" title="Transparan Gelap" class="pbg-btn px-2 py-0.5 rounded-md text-[10px] font-semibold text-slate-600 hover:bg-slate-200/70">Gelap</button>
+                  <button type="button" onclick="setPreviewBg('solid-emerald')" data-pbg="solid-emerald" title="Latar Emerald" class="pbg-btn px-2 py-0.5 rounded-md text-[10px] font-semibold text-slate-600 hover:bg-slate-200/70">Emerald</button>
+                  <button type="button" onclick="setPreviewBg('solid-white')" data-pbg="solid-white" title="Latar Putih" class="pbg-btn px-2 py-0.5 rounded-md text-[10px] font-semibold text-slate-600 hover:bg-slate-200/70">Putih</button>
+                </div>
+              </div>
+
+              <!-- Canvas Container Kompak -->
+              <div id="canvas-stage" class="bg-checkerboard relative w-full h-[210px] sm:h-[290px] flex items-center justify-center p-3 sm:p-4 transition-colors">
+                <canvas id="preview-canvas" class="max-w-full max-h-full object-contain rounded"></canvas>
+              </div>
+
+              <!-- Footer Attribution Bar pada Kartu Preview -->
+              <div class="px-3 py-1.5 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
+                <span>Hasil ekspor PNG bersih tanpa watermark</span>
+                <button type="button" onclick="toggleLicenseModal(true)" class="hover:text-emerald-800 font-semibold transition">
+                  Licensed by Shautuna Studio
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- VIEW 3: PREMIUM ARABIC FONT LIBRARY -->
+        <section id="view-fonts" class="view-section hidden p-4 sm:p-6 max-w-6xl mx-auto w-full space-y-5 xl:h-full xl:overflow-y-auto">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-emerald-950">Premium Arabic Font Library</h2>
+              <p class="text-xs text-slate-500">Klik kartu font mana saja untuk langsung menerapkannya ke teks Arab Anda.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="font-category-filters">
+              <!-- Filter kategori font diisi via JS -->
+            </div>
+          </div>
+
+          <div id="font-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Kartu font diisi via JS -->
+          </div>
+        </section>
+
+        <!-- VIEW 4: KOLEKSI TEKS ISLAMI TERVERIFIKASI (NON-MUSHAF) -->
+        <section id="view-collection" class="view-section hidden p-4 sm:p-6 max-w-6xl mx-auto w-full space-y-5 xl:h-full xl:overflow-y-auto">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-emerald-950">Koleksi Teks Islami Siap Desain</h2>
+              <p class="text-xs text-slate-500">Sholawat, Dzikir Pagi & Petang, Dzikir Setelah Sholat, Asmaul Husna, Kalimat Thayyibah & Quotes Islami terverifikasi.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="islamic-cat-filters">
+              <!-- Filter kategori diisi via JS -->
+            </div>
+          </div>
+
+          <div id="islamic-collection-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Kartu koleksi diisi via JS -->
+          </div>
+        </section>
+
+        <!-- VIEW 5: EXPORT CENTER -->
+        <section id="view-export" class="view-section hidden p-4 sm:p-6 max-w-4xl mx-auto w-full space-y-5 xl:h-full xl:overflow-y-auto">
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-file-image"></i>
+              </div>
+              <div>
+                <h2 class="text-lg font-extrabold text-emerald-950">Transparent PNG Export Center</h2>
+                <p class="text-xs text-slate-500">Unduh aset kaligrafi & tipografi beresolusi tinggi siap pakai di aplikasi editing.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" onclick="quickExportPreset('1080p')" class="p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-700 text-left transition group">
+                <span class="text-[10px] font-extrabold uppercase text-emerald-700">Standard HD</span>
+                <h3 class="text-base font-extrabold text-slate-900 mt-0.5">Full HD 1080p</h3>
+                <p class="text-[11px] text-slate-500 mt-1">1920 × 1080 px • PNG Alpha</p>
+              </button>
+
+              <button type="button" onclick="quickExportPreset('2k')" class="p-4 rounded-2xl border-2 border-amber-400 bg-amber-50/40 hover:bg-amber-50 text-left transition">
+                <span class="text-[10px] font-extrabold uppercase text-amber-700">Rekomendasi</span>
+                <h3 class="text-base font-extrabold text-slate-900 mt-0.5">2K Quad HD</h3>
+                <p class="text-[11px] text-slate-500 mt-1">2560 × 1440 px • PNG Alpha</p>
+              </button>
+
+              <button type="button" onclick="quickExportPreset('4k')" class="p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-700 text-left transition">
+                <span class="text-[10px] font-extrabold uppercase text-emerald-700">Ultra Sharp</span>
+                <h3 class="text-base font-extrabold text-slate-900 mt-0.5">4K Ultra HD</h3>
+                <p class="text-[11px] text-slate-500 mt-1">3840 × 2160 px • PNG Alpha</p>
+              </button>
+            </div>
+
+            <div class="pt-2">
+              <button type="button" onclick="exportTransparentPNG()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-emerald-950 font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-download"></i> Unduh PNG Transparan Sekarang
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: SETTINGS & LISENSI RESMI -->
+        <section id="view-settings" class="view-section hidden p-4 sm:p-6 max-w-3xl mx-auto w-full space-y-5 xl:h-full xl:overflow-y-auto">
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-lg font-extrabold text-emerald-950">Pengaturan & Lisensi Aplikasi</h2>
+                <p class="text-xs text-slate-500">Pilih tema estetika antarmuka studio dan lihat lisensi resmi pengembang.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-900 text-amber-300 text-xs font-extrabold">
+                v2.1 Pro
+              </span>
+            </div>
+
+            <!-- Pemilih Tema Estetik Studio -->
+            <div class="space-y-2.5">
+              <label class="block text-xs font-extrabold text-emerald-950 uppercase tracking-wider">
+                <i class="fa-solid fa-palette text-amber-500 mr-1"></i> Tema Estetik Antarmuka Studio
+              </label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <button type="button" onclick="applyStudioTheme('emerald')" data-theme-card="emerald" class="theme-card-btn p-3 rounded-2xl border-2 border-emerald-700 bg-emerald-50/70 text-left transition">
+                  <div class="flex items-center gap-1.5 mb-1.5">
+                    <span class="w-4 h-4 rounded-full bg-emerald-900 border border-amber-400"></span>
+                    <span class="w-4 h-4 rounded-full bg-amber-400"></span>
+                  </div>
+                  <p class="text-xs font-extrabold text-slate-900">Emerald Gold</p>
+                  <p class="text-[10px] text-slate-500">Klasik & Mewah</p>
+                </button>
+
+                <button type="button" onclick="applyStudioTheme('midnight')" data-theme-card="midnight" class="theme-card-btn p-3 rounded-2xl border-2 border-slate-200 bg-slate-900 text-left transition">
+                  <div class="flex items-center gap-1.5 mb-1.5">
+                    <span class="w-4 h-4 rounded-full bg-slate-950 border border-amber-400"></span>
+                    <span class="w-4 h-4 rounded-full bg-amber-500"></span>
+                  </div>
+                  <p class="text-xs font-extrabold text-white">Midnight Dark</p>
+                  <p class="text-[10px] text-slate-400">Gelap & Nyaman</p>
+                </button>
+
+                <button type="button" onclick="applyStudioTheme('sand')" data-theme-card="sand" class="theme-card-btn p-3 rounded-2xl border-2 border-slate-200 bg-[#faf6f0] text-left transition">
+                  <div class="flex items-center gap-1.5 mb-1.5">
+                    <span class="w-4 h-4 rounded-full bg-[#4a3525]"></span>
+                    <span class="w-4 h-4 rounded-full bg-[#d4a373]"></span>
+                  </div>
+                  <p class="text-xs font-extrabold text-stone-900">Desert Pearl</p>
+                  <p class="text-[10px] text-stone-500">Hangat & Kaligrafi</p>
+                </button>
+
+                <button type="button" onclick="applyStudioTheme('sapphire')" data-theme-card="sapphire" class="theme-card-btn p-3 rounded-2xl border-2 border-slate-200 bg-blue-50/60 text-left transition">
+                  <div class="flex items-center gap-1.5 mb-1.5">
+                    <span class="w-4 h-4 rounded-full bg-blue-950"></span>
+                    <span class="w-4 h-4 rounded-full bg-slate-300"></span>
+                  </div>
+                  <p class="text-xs font-extrabold text-slate-900">Royal Sapphire</p>
+                  <p class="text-[10px] text-slate-500">Safir & Perak</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Kartu Lisensi Resmi Shautuna Studio -->
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 text-white border border-amber-400/40 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold">
+                    <i class="fa-solid fa-certificate"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-extrabold text-amber-300">Lisensi Resmi Pengembang</h3>
+                    <p class="text-[11px] text-emerald-200">Developed & Licensed by Shautuna Studio</p>
+                  </div>
+                </div>
+                <button type="button" onclick="toggleLicenseModal(true)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 text-xs font-bold transition">
+                  Detail Sertifikat
+                </button>
+              </div>
+              <p class="text-xs text-emerald-100/90 leading-relaxed">
+                Hak Cipta © 2026 <strong>Shautuna Studio</strong>. Seluruh fitur tipografi Arab, pemecah lirik sholawat/dzikir AI, dan generator PNG transparan 4K dilisensikan untuk mendukung karya kreatif umat Muslim secara bebas watermark.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Nama Aplikasi</span>
+                <span class="font-bold text-slate-900">ARABIC CREATOR STUDIO PRO</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Pengembang (Developer)</span>
+                <span class="font-extrabold text-emerald-900">Shautuna Studio</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Jenis Lisensi</span>
+                <span class="font-bold text-amber-700">Shautuna Studio Official Creator License</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Engine Tipografi</span>
+                <span class="font-bold text-emerald-800">HTML5 High-DPI Alpha Canvas + Harakat Shaping</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Kebijakan Konten</span>
+                <span class="font-bold text-slate-700">Teks Arab Umum & Islami Non-Mushaf</span>
+              </div>
+            </div>
+
+            <button type="button" onclick="resetStudioDefaults()" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs border border-red-200 transition">
+              Reset Pengaturan Editor ke Default
+            </button>
+          </div>
+        </section>
+
+        <!-- VIEW 7: TUTORIAL & PANDUAN PENGGUNAAN LENGKAP -->
+        <section id="view-tutorial" class="view-section hidden p-4 sm:p-6 max-w-5xl mx-auto w-full space-y-6 xl:h-full xl:overflow-y-auto">
+          <!-- Banner Header Tutorial -->
+          <div class="rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white p-6 sm:p-7 shadow-lg border border-emerald-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[11px] font-extrabold">
+                <i class="fa-solid fa-book-open"></i> PUSAT PANDUAN KREATOR
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold">Cara Menggunakan ARABIC CREATOR STUDIO PRO</h2>
+              <p class="text-xs text-emerald-100/90 max-w-2xl leading-relaxed">
+                Pelajari langkah demi langkah membuat tipografi Arab berharakat, memecah lirik sholawat/dzikir per baris dengan AI, hingga mengekspor PNG transparan 4K untuk CapCut, Canva, Filmora, dan Premiere Pro.
+              </p>
+            </div>
+            <button type="button" onclick="toggleTutorialModal(true)" class="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-xs shadow-md flex items-center gap-2 transition">
+              <i class="fa-solid fa-play"></i> Mulai Tur Interaktif
+            </button>
+          </div>
+
+          <!-- 6 Langkah Utama Penggunaan -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-emerald-900 text-amber-300 font-extrabold text-xs flex items-center justify-center">1</span>
+                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Tab Teks</span>
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900">Input Teks Arab, Latin & Terjemahan</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Ketik atau tempel teks Arab pada tab <strong>Teks</strong>. Gunakan tombol harakat cepat (Fathah, Kasrah, Dhammah, Tasydid, ﷺ) atau buka <strong>Keyboard Arab</strong> virtual. Anda juga dapat memilih tata letak <em>Atas–Bawah</em>, <em>Dua Kolom</em>, atau <em>Arab Saja</em>.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-emerald-900 text-amber-300 font-extrabold text-xs flex items-center justify-center">2</span>
+                <span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full">Tab Bait/AI</span>
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900">Copy-Paste Lirik Sholawat & Bagi Per Baris</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Ingin membuat video lirik sholawat atau dzikir? Tempel seluruh lirik sekaligus di tab <strong>Bait/AI</strong>, lalu klik <strong>Bagi Per Baris</strong> atau <strong>AI Bagi Lirik</strong>. AI akan memecah per bait tanpa mengubah satu huruf pun teks Arab asli Anda.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-emerald-900 text-amber-300 font-extrabold text-xs flex items-center justify-center">3</span>
+                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Tab Font</span>
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900">Pilih 24+ Font Kaligrafi & Atur Ukuran</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Pilih gaya kaligrafi <em>Naskh, Kufi, Ruq'ah, Diwani,</em> atau <em>Modern</em> di tab <strong>Font</strong> (atau jelajahi katalog lengkap di menu <strong>Font Library</strong>). Ukuran, jarak baris, font Latin, dan font terjemahan dapat diatur terpisah.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-emerald-900 text-amber-300 font-extrabold text-xs flex items-center justify-center">4</span>
+                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Tab Warna & Efek</span>
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900">Terapkan Warna Metalik & Efek 3D</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Gunakan preset <strong>Gold Metallic</strong>, <strong>Silver Metallic</strong>, <strong>Emerald</strong>, atau gradasi kustom pada tab <strong>Warna</strong>. Tambahkan <em>Stroke, Drop Shadow, 3D Extrude, Neon Glow,</em> atau <em>Emboss</em> bersih di tab <strong>Efek</strong>.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-emerald-900 text-amber-300 font-extrabold text-xs flex items-center justify-center">5</span>
+                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Preview WYSIWYG</span>
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900">Uji Kontras Latar pada Live Preview</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Pada kotak <strong>Preview WYSIWYG</strong> di sebelah kanan, klik tombol <em>Alpha, Gelap, Emerald,</em> atau <em>Putih</em> untuk memastikan keterbacaan teks Anda sebelum diekspor. Latar preview tidak ikut terunduh saat ekspor PNG.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-amber-500 text-emerald-950 font-extrabold text-xs flex items-center justify-center">6</span>
+                <span class="text-[10px] font-bold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full">Tab PNG 4K</span>
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900">Unduh PNG Transparan Tanpa Watermark</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Pilih resolusi <strong>1080p, 2K, 4K,</strong> atau <strong>Custom</strong> di tab <strong>PNG</strong>. Aktifkan <em>Auto-Fit & Trim Margin</em> agar ukuran gambar pas dengan batas teks, lalu klik <strong>Download PNG Transparan</strong> untuk langsung dipakai di CapCut atau Canva.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tips Praktis & FAQ Kreator -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4">
+            <h3 class="text-sm font-extrabold text-emerald-950 flex items-center gap-2">
+              <i class="fa-solid fa-lightbulb text-amber-500"></i> Tips Praktis untuk Kreator Konten Islami
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                <p class="font-extrabold text-slate-900">Video Reels / TikTok (Format Vertikal 9:16)</p>
+                <p class="text-slate-600 leading-relaxed">
+                  Gunakan tab <strong>Bait/AI</strong> dengan gaya pemotongan <em>Video Reels / TikTok</em>, aktifkan <strong>Auto-Fit & Trim Margin</strong> pada tab PNG, lalu unduh semua baris sekaligus. Anda tinggal memasukkan file PNG ke lapisan <em>Overlay</em> di CapCut/Premiere Pro.
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                <p class="font-extrabold text-slate-900">Poster Dakwah & Thumbnail YouTube</p>
+                <p class="text-slate-600 leading-relaxed">
+                  Gunakan font kategori <strong>Kufi</strong> atau <strong>Display</strong> (seperti <em>Reem Kufi, Noto Kufi,</em> atau <em>Rakkas</em>) dengan warna <strong>Gold Metallic</strong> dan sedikit <strong>Drop Shadow</strong> agar judul Arab tampil menonjol dan tajam di resolusi 4K.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- INTERACTIVE STEP-BY-STEP TUTORIAL MODAL -->
+    <div id="tutorial-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-xs p-4">
+      <div class="bg-white rounded-3xl max-w-lg w-full border border-amber-400/50 shadow-2xl overflow-hidden flex flex-col">
+        <!-- Header Modal -->
+        <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 px-5 py-4 text-white flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold">
+              <i id="tut-step-icon" class="fa-solid fa-pen-nib"></i>
+            </div>
+            <div>
+              <span id="tut-step-badge" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Langkah 1 dari 6</span>
+              <h3 id="tut-step-title" class="text-sm font-extrabold text-white">Menulis & Mengatur Teks Arab</h3>
+            </div>
+          </div>
+          <button type="button" onclick="toggleTutorialModal(false)" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-1.5 bg-slate-100">
+          <div id="tut-progress-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 16.66%;"></div>
+        </div>
+
+        <!-- Body Konten Langkah -->
+        <div class="p-5 space-y-4">
+          <p id="tut-step-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Ketik atau tempel teks Arab pada tab <strong>Teks</strong> di panel sebelah kiri. Gunakan tombol harakat cepat atau <em>Keyboard Arab</em> virtual untuk menyempurnakan tanda baca.
+          </p>
+
+          <div id="tut-step-tip" class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 flex items-start gap-2.5">
+            <i class="fa-solid fa-sparkles text-amber-600 mt-0.5"></i>
+            <span id="tut-step-tip-text">Tips: Anda bisa menggabungkan teks Arab, Latin, dan terjemahan dalam mode Atas–Bawah atau Dua Kolom.</span>
+          </div>
+
+          <!-- Navigasi Langkah -->
+          <div class="pt-2 flex items-center justify-between gap-2">
+            <button type="button" id="tut-prev-btn" onclick="changeTutorialStep(-1)"
+              class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition disabled:opacity-40">
+              ← Sebelumnya
+            </button>
+
+            <div id="tut-dots" class="flex items-center gap-1.5">
+              <!-- Dots diisi via JS -->
+            </div>
+
+            <button type="button" id="tut-next-btn" onclick="changeTutorialStep(1)"
+              class="px-4 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-amber-300 font-extrabold text-xs shadow-sm transition">
+              Berikutnya →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 h-16 bg-white border-t border-slate-200 grid grid-cols-5 items-center px-1 shadow-lg">
+      <button type="button" onclick="switchView('home')" data-mnav="home" class="mnav-btn flex flex-col items-center justify-center gap-1 text-slate-500">
+        <i class="fa-solid fa-house text-sm"></i>
+        <span class="text-[10px] font-semibold">Home</span>
+      </button>
+      <button type="button" onclick="switchView('editor')" data-mnav="editor" class="mnav-btn flex flex-col items-center justify-center gap-1 text-emerald-900 font-bold">
+        <i class="fa-solid fa-pen-nib text-sm"></i>
+        <span class="text-[10px]">Editor</span>
+      </button>
+      <button type="button" onclick="switchView('collection')" data-mnav="collection" class="mnav-btn flex flex-col items-center justify-center gap-1 text-slate-500">
+        <i class="fa-solid fa-book-open-reader text-sm"></i>
+        <span class="text-[10px] font-semibold">Koleksi</span>
+      </button>
+      <button type="button" onclick="exportTransparentPNG()" class="flex flex-col items-center justify-center gap-1 text-amber-600 font-bold">
+        <i class="fa-solid fa-download text-sm"></i>
+        <span class="text-[10px]">PNG</span>
+      </button>
+      <button type="button" onclick="toggleMobileSidebar()" class="flex flex-col items-center justify-center gap-1 text-slate-500">
+        <i class="fa-solid fa-bars text-sm"></i>
+        <span class="text-[10px] font-semibold">Menu</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // =========================================================================
+    // 0. INFORMASI LISENSI RESMI PENGEMBANG
+    // =========================================================================
+    const STUDIO_LICENSE = {
+      appName: "ARABIC CREATOR STUDIO PRO",
+      tagline: "Create Beautiful Arabic. Inspire The Ummah.",
+      developer: "Shautuna Studio",
+      copyrightYear: "2026",
+      licenseType: "Shautuna Studio Official Creator License"
+    };
+
+    // =========================================================================
+    // 1. DATABASE FONT ARAB PREMIUM (24 FONT BERLISENSI TERBUKA)
+    // =========================================================================
+    const ARABIC_FONTS = [
+      { name: "Amiri", category: "Naskh", label: "Amiri Classic Naskh", desc: "Klasik, elegan, ideal untuk syair & kutipan Islami." },
+      { name: "Scheherazade New", category: "Naskh", label: "Scheherazade New", desc: "Keterbacaan harakat sangat tinggi & proporsional." },
+      { name: "Noto Naskh Arabic", category: "Naskh", label: "Noto Naskh Arabic", desc: "Standar tipografi Arab bersih & seimbang." },
+      { name: "Lateef", category: "Naskh", label: "Lateef Calligraphic", desc: "Gaya Naskh halus dengan lengkungan lembut." },
+      { name: "Harmattan", category: "Naskh", label: "Harmattan", desc: "Naskh tegas dan mudah dibaca di layar." },
+      { name: "Markazi Text", category: "Naskh", label: "Markazi Text", desc: "Naskh editorial modern berkelas." },
+      { name: "Noto Kufi Arabic", category: "Kufi", label: "Noto Kufi Arabic", desc: "Geometris tegas untuk judul & poster." },
+      { name: "Reem Kufi", category: "Kufi", label: "Reem Kufi", desc: "Kufi kontemporer bersih dan artistik." },
+      { name: "Reem Kufi Fun", category: "Kufi", label: "Reem Kufi Fun", desc: "Kufi dinamis dengan sentuhan ramah." },
+      { name: "Kufam", category: "Kufi", label: "Kufam Display", desc: "Kufi modern untuk branding & thumbnail." },
+      { name: "Aref Ruqaa", category: "Ruq'ah", label: "Aref Ruqaa", desc: "Kaligrafi Ruq'ah autentik penuh karakter." },
+      { name: "Aref Ruqaa Ink", category: "Ruq'ah", label: "Aref Ruqaa Ink", desc: "Tekstur tinta kaligrafi klasik yang hidup." },
+      { name: "Rakkas", category: "Display", label: "Rakkas Bold Display", desc: "Tebal ekspresif bergaya poster klasik." },
+      { name: "Lalezar", category: "Display", label: "Lalezar Headline", desc: "Headline tebal berdampak visual kuat." },
+      { name: "Qahiri", category: "Decorative", label: "Qahiri Geometric", desc: "Vertikal unik bergaya kaligrafi Kufi tinggi." },
+      { name: "Gulzar", category: "Diwani", label: "Gulzar Nasta'liq", desc: "Aliran kaligrafi mengalir anggun." },
+      { name: "Mirza", category: "Diwani", label: "Mirza Decorative", desc: "Ornamen kaligrafi lembut & puitis." },
+      { name: "El Messiri", category: "Modern", label: "El Messiri Modern", desc: "Perpaduan kaligrafi klasik & geometris modern." },
+      { name: "Cairo", category: "Minimalis", label: "Cairo Geometric", desc: "Sans-serif Arab modern paling populer." },
+      { name: "Tajawal", category: "Minimalis", label: "Tajawal Clean", desc: "Minimalis, rapi, nyaman untuk subtitle." },
+      { name: "IBM Plex Sans Arabic", category: "Minimalis", label: "IBM Plex Arabic", desc: "Presisi tinggi & profesional." },
+      { name: "Readex Pro", category: "Minimalis", label: "Readex Pro", desc: "Tipografi digital modern seimbang." },
+      { name: "Changa", category: "Typography", label: "Changa Display", desc: "Kotak modern dengan karakter kuat." },
+      { name: "Lemonada", category: "Decorative", label: "Lemonada Script", desc: "Gaya tulisan tangan santai & hangat." }
+    ];
+
+    // =========================================================================
+    // 2. KOLEKSI TEKS ISLAMI TERVERIFIKASI (NON-MUSHAF)
+    // =========================================================================
+    const ISLAMIC_COLLECTION = [
+      {
+        title: "Sholawat Ibrahimiyah (Ringkas)",
+        category: "Sholawat",
+        source: "Riwayat Bukhari & Muslim (Lafaz Sholawat Umum)",
+        arabic: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
+        latin: "Allahumma sholli 'ala Muhammad wa 'ala aali Muhammad",
+        translation: "\"Ya Allah, limpahkanlah rahmat kepada Nabi Muhammad dan kepada keluarga Nabi Muhammad.\""
+      },
+      {
+        title: "Sholawat Salam Kepada Nabi",
+        category: "Sholawat",
+        source: "Qasidah Mahalul Qiyam (Tradisi Sholawat Nusantara)",
+        arabic: "يَا نَبِي سَلَامٌ عَلَيْكَ يَا رَسُول سَلَامٌ عَلَيْكَ",
+        latin: "Ya Nabi salam 'alaika, Ya Rasul salam 'alaika",
+        translation: "\"Wahai Nabi, salam sejahtera untukmu. Wahai Rasul, salam sejahtera untukmu.\""
+      },
+      {
+        title: "Dzikir Pagi & Petang — Ridha Bertuhan",
+        category: "Dzikir Pagi & Petang",
+        source: "HR. Abu Dawud & Tirmidzi",
+        arabic: "رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+        latin: "Radhitu billahi Rabba, wa bil-Islami dina, wa bi-Muhammadin shallallahu 'alaihi wa sallama nabiyya",
+        translation: "\"Aku ridha Allah sebagai Tuhanku, Islam sebagai agamaku, dan Muhammad shallallahu 'alaihi wa sallam sebagai Nabiku.\""
+      },
+      {
+        title: "Dzikir Setelah Sholat — Memohon Keselamatan",
+        category: "Dzikir Setelah Sholat",
+        source: "HR. Muslim",
+        arabic: "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+        latin: "Allahumma Antas-Salam wa minkas-salam tabarakta ya Dzal-Jalali wal-Ikram",
+        translation: "\"Ya Allah, Engkaulah Maha Sejahtera, dan dari-Mu kesejahteraan. Maha Suci Engkau wahai Pemilik keagungan dan kemuliaan.\""
+      },
+      {
+        title: "Doa Sehari-hari — Kebaikan Dunia & Akhirat",
+        category: "Doa Sehari-hari",
+        source: "Doa Sapu Jagat (Riwayat Muttafaqun 'Alaih)",
+        arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+        latin: "Rabbana atina fid-dunya hasanah wa fil-akhirati hasanah wa qina 'adzaban-nar",
+        translation: "\"Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari siksa neraka.\""
+      },
+      {
+        title: "Asmaul Husna — Ar-Rahman Ar-Rahim",
+        category: "Asmaul Husna",
+        source: "99 Nama Indah Allah SWT",
+        arabic: "يَا رَحْمَٰنُ يَا رَحِيمُ يَا مَلِكُ يَا قُدُّوسُ",
+        latin: "Ya Rahman, Ya Rahim, Ya Malik, Ya Quddus",
+        translation: "\"Wahai Yang Maha Pengasih, Maha Penyayang, Maha Merajai, lagi Maha Suci.\""
+      },
+      {
+        title: "Kalimat Thayyibah — Hauqalah",
+        category: "Kalimat Thayyibah",
+        source: "HR. Bukhari & Muslim",
+        arabic: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",
+        latin: "La haula wa la quwwata illa billahil-'aliyyil-'azhim",
+        translation: "\"Tiada daya dan tiada kekuatan melainkan dengan pertolongan Allah Yang Maha Tinggi lagi Maha Agung.\""
+      },
+      {
+        title: "Istighfar Utama",
+        category: "Istighfar",
+        source: "Lafaz Istighfar Nabawi",
+        arabic: "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ",
+        latin: "Astaghfirullahal-'azhim wa atubu ilaih",
+        translation: "\"Aku memohon ampun kepada Allah Yang Maha Agung dan aku bertaubat kepada-Nya.\""
+      },
+      {
+        title: "Tasbih, Tahmid & Takbir",
+        category: "Tasbih, Tahmid & Takbir",
+        source: "Dzikir Harian Utama",
+        arabic: "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ",
+        latin: "Subhanallah, walhamdulillah, wa la ilaha illallah, wallahu akbar",
+        translation: "\"Maha Suci Allah, segala puji bagi Allah, tiada Tuhan selain Allah, dan Allah Maha Besar.\""
+      },
+      {
+        title: "Motivasi Islami — Cukuplah Allah Penolong Kami",
+        category: "Quotes Islami",
+        source: "Kalimat Tawakal Umum",
+        arabic: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ نِعْمَ الْمَوْلَىٰ وَنِعْمَ النَّصِيرُ",
+        latin: "Hasbunallahu wa ni'mal wakil, ni'mal maula wa ni'man-nashir",
+        translation: "\"Cukuplah Allah menjadi Penolong kami dan Allah adalah sebaik-baik Pelindung.\""
+      }
+    ];
+
+    // =========================================================================
+    // 3. HARAKAT & KEYBOARD ARAB
+    // =========================================================================
+    const HARAKAT_LIST = [
+      { char: "َ", label: "Fathah" },
+      { char: "ِ", label: "Kasrah" },
+      { char: "ُ", label: "Dhammah" },
+      { char: "ً", label: "Fathatain" },
+      { char: "ٍ", label: "Kasratain" },
+      { char: "ٌ", label: "Dhammatain" },
+      { char: "ْ", label: "Sukun" },
+      { char: "ّ", label: "Tasydid" },
+      { char: "ٰ", label: "Alif Khanjariyah" },
+      { char: "ـ", label: "Tatweel (Panjang)" },
+      { char: "ﷺ", label: "Sallallahu Alaihi Wasallam" },
+      { char: "ﷻ", label: "Jalla Jalaluhu" }
+    ];
+
+    const ARABIC_KEYS = [
+      ["ض", "ص", "ث", "ق", "ف", "غ", "ع", "ه", "خ", "ح", "ج", "د"],
+      ["ش", "س", "ي", "ب", "ل", "ا", "ت", "ن", "م", "ك", "ط", "ذ"],
+      ["ئ", "ء", "ؤ", "ر", "لا", "ى", "ة", "و", "ز", "ظ", "أ", "إ"]
+    ];
+
+    // =========================================================================
+    // 4. STATE UTAMA STUDIO
+    // =========================================================================
+    const studioState = {
+      compositionLayout: "stacked", // 'stacked' | 'two-column' | 'arabic-only'
+      arabicText: "اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ",
+      latinText: "Allahumma sholli 'ala Sayyidina Muhammad",
+      translationText: "\"Ya Allah, limpahkanlah rahmat dan keselamatan kepada junjungan kami Nabi Muhammad.\"",
+      arabicFont: "Amiri",
+      arabicSize: 96,
+      arabicWeight: "700",
+      lineHeight: 1.65,
+      textAlign: "center",
+      showLatin: true,
+      latinFont: "Inter",
+      latinSize: 26,
+      latinSpacing: 1,
+      latinGap: 22,
+      latinColor: "#064E3B",
+      showTranslation: true,
+      transFont: "Lora",
+      transStyle: "italic",
+      transSize: 22,
+      transGap: 16,
+      transMaxWidth: 82,
+      transColor: "#334155",
+      fillMode: "gold-metallic",
+      primaryColor: "#D97706",
+      secondaryColor: "#064E3B",
+      strokeOn: false,
+      strokeWidth: 3,
+      strokeColor: "#064E3B",
+      shadowOn: true,
+      shadowBlur: 12,
+      shadowY: 6,
+      shadowColor: "#000000",
+      extrude3dOn: false,
+      extrude3dDepth: 6,
+      extrude3dColor: "#78350F",
+      glowOn: false,
+      glowSize: 24,
+      glowColor: "#FBBF24",
+      embossOn: false
+    };
+
+    let deferredPrompt = null;
+    let sidebarCollapsed = false;
+    let lyricSlides = [];
+    let activeSlideIndex = -1;
+    let currentTutorialStep = 0;
+
+    const TUTORIAL_STEPS = [
+      {
+        icon: "fa-pen-nib",
+        title: "1. Tulis Teks Arab, Latin & Terjemahan",
+        desc: "Buka tab <strong>Teks</strong> di panel kiri untuk mengetik atau menempel teks Arab (RTL otomatis). Anda juga dapat menyisipkan harakat (Fathah, Kasrah, Dhammah, Tasydid, ﷺ) serta mengisi teks Latin dan kolom terjemahan.",
+        tip: "Gunakan tombol 'Tata Letak Arabic + Latin Designer' untuk beralih cepat antara susunan Atas–Bawah, Dua Kolom, atau Arab Saja.",
+        actionTab: "text"
+      },
+      {
+        icon: "fa-list-ol",
+        title: "2. Copy-Paste Lirik & Bagi Per Baris (AI)",
+        desc: "Untuk membuat konten video lirik sholawat atau bacaan dzikir, buka tab <strong>Bait/AI</strong>, tempel seluruh lirik sekaligus, lalu klik <strong>Bagi Per Baris</strong> atau <strong>AI Bagi Lirik</strong>.",
+        tip: "AI memecah teks per baris/slide tanpa mengubah satu huruf atau harakat pun dari teks Arab asli Anda.",
+        actionTab: "lyrics"
+      },
+      {
+        icon: "fa-font",
+        title: "3. Pilih 24+ Font Kaligrafi & Ukuran",
+        desc: "Buka tab <strong>Font</strong> (atau menu <strong>3. Font Library</strong>) untuk memilih dari 24+ gaya kaligrafi seperti <em>Amiri, Scheherazade New, Noto Kufi, Reem Kufi,</em> dan <em>Aref Ruqaa</em>.",
+        tip: "Ukuran, ketebalan, jarak baris, jenis font Latin, dan font terjemahan dapat dikustomisasi secara terpisah.",
+        actionTab: "typo"
+      },
+      {
+        icon: "fa-palette",
+        title: "4. Warna Metalik & Efek Visual 3D",
+        desc: "Pada tab <strong>Warna</strong>, pilih preset mewah seperti <em>Gold Metallic</em>, <em>Silver Metallic</em>, atau gradasi kustom. Tambahkan <em>Stroke, Drop Shadow, 3D Extrude,</em> atau <em>Neon Glow</em> di tab <strong>Efek</strong>.",
+        tip: "Seluruh warna teks Arab, Latin, dan terjemahan memiliki pemilih warna tersendiri.",
+        actionTab: "color"
+      },
+      {
+        icon: "fa-eye",
+        title: "5. Cek Kontras pada Live Preview WYSIWYG",
+        desc: "Perhatikan kotak <strong>Preview WYSIWYG</strong> di sebelah kanan. Klik tombol <em>Alpha, Gelap, Emerald,</em> atau <em>Putih</em> di pojok kanan atas kotak preview untuk menguji kontras teks pada berbagai latar.",
+        tip: "Warna latar pada kotak preview hanya alat bantu visual dan tidak akan ikut terunduh saat ekspor PNG.",
+        actionTab: "effects"
+      },
+      {
+        icon: "fa-download",
+        title: "6. Unduh PNG Transparan 4K Tanpa Watermark",
+        desc: "Buka tab <strong>PNG</strong> (atau klik tombol emas <strong>PNG Transparan</strong> di kanan atas). Pilih resolusi <em>1080p, 2K, 4K,</em> atau <em>Custom</em> dengan <em>Auto-Fit</em> agar siap langsung dipakai di CapCut, Canva, Filmora, & Premiere Pro.",
+        tip: "Jika Anda memakai fitur Pemecah Lirik, gunakan tombol 'Unduh Semua PNG' untuk mengekspor seluruh bait secara berurutan.",
+        actionTab: "export"
+      }
+    ];
+
+    // =========================================================================
+    // 5. INISIALISASI APLIKASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedTheme = localStorage.getItem("shautuna_studio_theme") || "emerald";
+      applyStudioTheme(savedTheme, true);
+
+      populateFontSelectors();
+      populateFontLibraryCards("Semua");
+      populatePresetsGrid();
+      populateIslamicCollectionCards("Semua");
+      populateHarakatAndKeyboard();
+      syncUIFromState();
+      renderLivePreview();
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => renderLivePreview());
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      renderLivePreview();
+    });
+
+    // PWA Install Prompt Handler
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById("pwa-install-btn");
+      if (btn) {
+        btn.classList.remove("hidden");
+        btn.classList.add("flex");
+      }
+    });
+
+    function triggerPwaInstall() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => {
+        deferredPrompt = null;
+        document.getElementById("pwa-install-btn").classList.add("hidden");
+      });
+    }
+
+    function toggleLicenseModal(show) {
+      const modal = document.getElementById("license-modal");
+      if (!modal) return;
+      if (show) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      } else {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function toggleTutorialModal(show) {
+      const modal = document.getElementById("tutorial-modal");
+      if (!modal) return;
+      if (show) {
+        currentTutorialStep = 0;
+        renderTutorialStep();
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      } else {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function changeTutorialStep(delta) {
+      const next = currentTutorialStep + delta;
+      if (next >= TUTORIAL_STEPS.length) {
+        toggleTutorialModal(false);
+        switchView("editor");
+        showToast("Siap Berkreasi!", "Silakan mulai mendesain teks Arab Anda.");
+        return;
+      }
+      if (next < 0) return;
+      currentTutorialStep = next;
+      renderTutorialStep();
+    }
+
+    function renderTutorialStep() {
+      const step = TUTORIAL_STEPS[currentTutorialStep];
+      if (!step) return;
+
+      document.getElementById("tut-step-icon").className = `fa-solid ${step.icon}`;
+      document.getElementById("tut-step-badge").textContent = `Langkah ${currentTutorialStep + 1} dari ${TUTORIAL_STEPS.length}`;
+      document.getElementById("tut-step-title").textContent = step.title;
+      document.getElementById("tut-step-desc").innerHTML = step.desc;
+      document.getElementById("tut-step-tip-text").textContent = step.tip;
+
+      const pct = ((currentTutorialStep + 1) / TUTORIAL_STEPS.length) * 100;
+      document.getElementById("tut-progress-bar").style.width = `${pct}%`;
+
+      const prevBtn = document.getElementById("tut-prev-btn");
+      const nextBtn = document.getElementById("tut-next-btn");
+      prevBtn.disabled = currentTutorialStep === 0;
+      nextBtn.textContent = currentTutorialStep === TUTORIAL_STEPS.length - 1 ? "Mulai Mendesain ✓" : "Berikutnya →";
+
+      const dotsBox = document.getElementById("tut-dots");
+      dotsBox.innerHTML = TUTORIAL_STEPS.map((_, idx) => `
+        <button type="button" onclick="currentTutorialStep=${idx}; renderTutorialStep();"
+          class="h-2 rounded-full transition-all ${idx === currentTutorialStep ? "w-5 bg-emerald-800" : "w-2 bg-slate-300"}"></button>
+      `).join("");
+
+      if (step.actionTab) {
+        switchView("editor");
+        switchInspectorTab(step.actionTab);
+      }
+    }
+
+    function applyStudioTheme(themeKey, silent = false) {
+      const validThemes = ["emerald", "midnight", "sand", "sapphire"];
+      const chosen = validThemes.includes(themeKey) ? themeKey : "emerald";
+
+      document.body.classList.remove("theme-emerald", "theme-midnight", "theme-sand", "theme-sapphire");
+      document.body.classList.add("theme-" + chosen);
+      localStorage.setItem("shautuna_studio_theme", chosen);
+
+      const headerSelect = document.getElementById("header-theme-select");
+      if (headerSelect) headerSelect.value = chosen;
+
+      document.querySelectorAll(".theme-card-btn").forEach(btn => {
+        const isCurrent = btn.dataset.themeCard === chosen;
+        btn.classList.toggle("border-amber-400", isCurrent);
+        btn.classList.toggle("ring-2", isCurrent);
+        btn.classList.toggle("ring-amber-400/50", isCurrent);
+      });
+
+      if (!silent) {
+        const names = {
+          emerald: "Emerald Gold",
+          midnight: "Midnight Dark",
+          sand: "Desert Pearl",
+          sapphire: "Royal Sapphire"
+        };
+        showToast("Tema Diterapkan", `Tampilan studio beralih ke tema ${names[chosen]}.`);
+      }
+    }
+
+    // =========================================================================
+    // 6. POPULASI FONT, KOLEKSI ISLAMI, PRESET, HARAKAT & KEYBOARD
+    // =========================================================================
+    function populateFontSelectors() {
+      const selectEl = document.getElementById("arabic-font-select");
+      if (!selectEl) return;
+
+      const categories = [...new Set(ARABIC_FONTS.map(f => f.category))];
+      selectEl.innerHTML = categories.map(cat => {
+        const items = ARABIC_FONTS.filter(f => f.category === cat);
+        return `<optgroup label="— Kategori ${cat} —">
+          ${items.map(f => `<option value="${f.name}">${f.label} (${cat})</option>`).join("")}
+        </optgroup>`;
+      }).join("");
+    }
+
+    function populateFontLibraryCards(activeCat) {
+      const filterBox = document.getElementById("font-category-filters");
+      const gridBox = document.getElementById("font-cards-grid");
+      if (!filterBox || !gridBox) return;
+
+      const categories = ["Semua", ...new Set(ARABIC_FONTS.map(f => f.category))];
+      filterBox.innerHTML = categories.map(cat => {
+        const isCurrent = cat === activeCat;
+        const safeCat = cat.replace(/'/g, "\\'");
+        return `<button type="button" onclick="populateFontLibraryCards('${safeCat}')"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${isCurrent ? "bg-emerald-900 text-white shadow-xs" : "bg-white border border-slate-200 text-slate-600 hover:bg-emerald-50"}">
+          ${cat}
+        </button>`;
+      }).join("");
+
+      const filtered = activeCat === "Semua"
+        ? ARABIC_FONTS
+        : ARABIC_FONTS.filter(f => f.category === activeCat);
+
+      const sampleArabic = (studioState.arabicText || "اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ").split("\n")[0];
+
+      gridBox.innerHTML = filtered.map(f => `
+        <div onclick="selectFontFromLibrary('${f.name}')"
+          class="cursor-pointer group bg-white rounded-3xl border border-slate-200 hover:border-emerald-700 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-extrabold uppercase">${f.category}</span>
+            <span class="text-[11px] font-bold text-amber-600 group-hover:translate-x-0.5 transition">Pakai Font →</span>
+          </div>
+          <div dir="rtl" class="py-3 px-2 rounded-2xl bg-slate-50 text-center text-2xl sm:text-3xl text-slate-900 leading-relaxed truncate" style="font-family: '${f.name}', serif;">
+            ${sampleArabic}
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">${f.label}</h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">${f.desc}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectFontFromLibrary(fontName) {
+      studioState.arabicFont = fontName;
+      syncUIFromState();
+      switchView("editor");
+      switchInspectorTab("typo");
+      renderLivePreview();
+      showToast("Font Diterapkan", `Menggunakan gaya kaligrafi ${fontName}`);
+    }
+
+    function populatePresetsGrid() {
+      const grid = document.getElementById("quick-presets-grid");
+      if (!grid) return;
+
+      grid.innerHTML = ISLAMIC_COLLECTION.slice(0, 6).map((item, idx) => `
+        <div onclick="applyIslamicCollectionItem(${idx})"
+          class="cursor-pointer bg-white rounded-3xl border border-slate-200 hover:border-amber-500 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-extrabold">${item.category}</span>
+            <span class="text-[11px] font-bold text-emerald-800">Buka di Editor →</span>
+          </div>
+          <p dir="rtl" class="text-right text-xl font-bold text-emerald-950 leading-loose" style="font-family: 'Amiri', serif;">
+            ${item.arabic}
+          </p>
+          <div class="pt-2 border-t border-slate-100 space-y-1">
+            <p class="text-xs font-bold text-slate-800">${item.title}</p>
+            <p class="text-[11px] text-slate-500 line-clamp-2">${item.translation}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function populateIslamicCollectionCards(activeCat) {
+      const filterBox = document.getElementById("islamic-cat-filters");
+      const gridBox = document.getElementById("islamic-collection-grid");
+      if (!filterBox || !gridBox) return;
+
+      const categories = ["Semua", ...new Set(ISLAMIC_COLLECTION.map(i => i.category))];
+      filterBox.innerHTML = categories.map(cat => {
+        const isCurrent = cat === activeCat;
+        return `<button type="button" onclick="populateIslamicCollectionCards('${cat}')"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${isCurrent ? "bg-emerald-900 text-white shadow-xs" : "bg-white border border-slate-200 text-slate-600 hover:bg-emerald-50"}">
+          ${cat}
+        </button>`;
+      }).join("");
+
+      const filtered = activeCat === "Semua"
+        ? ISLAMIC_COLLECTION
+        : ISLAMIC_COLLECTION.filter(i => i.category === activeCat);
+
+      gridBox.innerHTML = filtered.map(item => {
+        const origIdx = ISLAMIC_COLLECTION.indexOf(item);
+        return `
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs hover:border-emerald-700 transition flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-extrabold">${item.category}</span>
+              <span class="text-[10px] text-slate-400 font-medium truncate">${item.source}</span>
+            </div>
+
+            <div class="space-y-2">
+              <p dir="rtl" class="text-right text-2xl font-bold text-emerald-950 leading-loose" style="font-family: 'Amiri', serif;">
+                ${item.arabic}
+              </p>
+              <p class="text-xs font-semibold text-emerald-800">${item.latin}</p>
+              <p class="text-xs text-slate-600 italic leading-relaxed">${item.translation}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-slate-800">${item.title}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="copyCollectionText(${origIdx})" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                  <i class="fa-solid fa-copy"></i> Salin
+                </button>
+                <button type="button" onclick="applyIslamicCollectionItem(${origIdx})" class="px-3.5 py-1.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-amber-300 text-xs font-bold transition">
+                  Desain di Editor →
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copyCollectionText(idx) {
+      const item = ISLAMIC_COLLECTION[idx];
+      if (!item) return;
+      const fullText = `${item.arabic}\n${item.latin}\n${item.translation}`;
+      navigator.clipboard.writeText(fullText).then(() => {
+        showToast("Teks Disalin", `${item.title} berhasil disalin ke clipboard.`);
+      });
+    }
+
+    function applyIslamicCollectionItem(idx) {
+      const item = ISLAMIC_COLLECTION[idx];
+      if (!item) return;
+      document.getElementById("arabic-input").value = item.arabic;
+      document.getElementById("latin-input").value = item.latin;
+      document.getElementById("translation-input").value = item.translation;
+      updateStateFromUI();
+      switchView("editor");
+      showToast("Teks Dimuat", item.title);
+    }
+
+    function setCompositionLayout(layoutKey) {
+      studioState.compositionLayout = layoutKey;
+      document.querySelectorAll(".layout-btn").forEach(btn => {
+        const active = btn.dataset.layout === layoutKey;
+        btn.className = active
+          ? "layout-btn py-1.5 px-2 rounded-xl text-[10px] font-bold bg-emerald-900 text-white shadow-xs"
+          : "layout-btn py-1.5 px-2 rounded-xl text-[10px] font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50";
+      });
+      renderLivePreview();
+    }
+
+    function populateHarakatAndKeyboard() {
+      const harakatBar = document.getElementById("harakat-bar");
+      if (harakatBar) {
+        harakatBar.innerHTML = HARAKAT_LIST.map(h => `
+          <button type="button" onclick="insertArabicChar('${h.char}')" title="${h.label}"
+            class="px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-emerald-950 font-bold text-base transition"
+            style="font-family: 'Amiri', serif;">
+            ${h.char.length === 1 && /[\u064B-\u065F\u0670]/.test(h.char) ? "ـ" + h.char : h.char}
+          </button>
+        `).join("");
+      }
+
+      const kbBox = document.getElementById("virtual-keyboard-box");
+      if (kbBox) {
+        const rowsHtml = ARABIC_KEYS.map(row => `
+          <div class="grid grid-cols-12 gap-1">
+            ${row.map(ch => `
+              <button type="button" onclick="insertArabicChar('${ch}')"
+                class="py-1.5 rounded-lg bg-white hover:bg-emerald-900 hover:text-white border border-slate-200 text-sm font-bold text-slate-800 transition"
+                style="font-family: 'Amiri', serif;">
+                ${ch}
+              </button>
+            `).join("")}
+          </div>
+        `).join("");
+
+        kbBox.innerHTML = rowsHtml + `
+          <div class="grid grid-cols-4 gap-1.5 pt-1" dir="ltr">
+            <button type="button" onclick="insertArabicChar(' ')" class="col-span-2 py-1.5 rounded-lg bg-white hover:bg-slate-200 border border-slate-300 text-xs font-bold text-slate-700">Spasi</button>
+            <button type="button" onclick="insertNewlineArabic()" class="py-1.5 rounded-lg bg-white hover:bg-slate-200 border border-slate-300 text-xs font-bold text-slate-700">Baris Baru</button>
+            <button type="button" onclick="backspaceArabicChar()" class="py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-xs font-bold text-red-700">Hapus ⌫</button>
+          </div>
+        `;
+      }
+    }
+
+    function insertNewlineArabic() {
+      insertArabicChar("\n");
+    }
+
+    function toggleVirtualKeyboard() {
+      const box = document.getElementById("virtual-keyboard-box");
+      const label = document.getElementById("vk-toggle-label");
+      if (!box) return;
+      box.classList.toggle("hidden");
+      if (label) {
+        label.textContent = box.classList.contains("hidden") ? "Keyboard Arab" : "Tutup Keyboard";
+      }
+    }
+
+    function insertArabicChar(ch) {
+      const ta = document.getElementById("arabic-input");
+      if (!ta) return;
+      const start = ta.selectionStart ?? ta.value.length;
+      const end = ta.selectionEnd ?? ta.value.length;
+      ta.value = ta.value.substring(0, start) + ch + ta.value.substring(end);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = start + ch.length;
+      updateStateFromUI();
+    }
+
+    function setPreviewBg(mode) {
+      const stage = document.getElementById("canvas-stage");
+      if (!stage) return;
+
+      stage.classList.remove("bg-checkerboard", "bg-checkerboard-dark", "bg-emerald-950", "bg-white");
+      if (mode === "checker-light") stage.classList.add("bg-checkerboard");
+      else if (mode === "checker-dark") stage.classList.add("bg-checkerboard-dark");
+      else if (mode === "solid-emerald") stage.classList.add("bg-emerald-950");
+      else if (mode === "solid-white") stage.classList.add("bg-white");
+
+      document.querySelectorAll(".pbg-btn").forEach(btn => {
+        const active = btn.dataset.pbg === mode;
+        btn.className = active
+          ? "pbg-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-900 text-white"
+          : "pbg-btn px-2 py-0.5 rounded-md text-[10px] font-semibold text-slate-600 hover:bg-slate-200/70";
+      });
+    }
+
+    // =========================================================================
+    // 7. NAVIGASI VIEW & SIDEBAR
+    // =========================================================================
+    function switchView(viewName) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
+      const target = document.getElementById("view-" + viewName);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        const isActive = btn.dataset.nav === viewName;
+        btn.className = isActive
+          ? "nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold bg-emerald-900 text-white shadow-sm transition"
+          : "nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-900 transition";
+      });
+
+      document.querySelectorAll(".mnav-btn").forEach(btn => {
+        const isActive = btn.dataset.mnav === viewName;
+        btn.className = isActive
+          ? "mnav-btn flex flex-col items-center justify-center gap-1 text-emerald-900 font-bold"
+          : "mnav-btn flex flex-col items-center justify-center gap-1 text-slate-500";
+      });
+
+      const sidebar = document.getElementById("left-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      if (sidebar && !sidebar.classList.contains("-translate-x-full") && window.innerWidth < 1024) {
+        sidebar.classList.add("-translate-x-full");
+        backdrop.classList.add("hidden");
+      }
+
+      if (viewName === "editor") {
+        setTimeout(renderLivePreview, 40);
+      } else if (viewName === "fonts") {
+        populateFontLibraryCards("Semua");
+      } else if (viewName === "collection") {
+        populateIslamicCollectionCards("Semua");
+      }
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById("left-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      sidebar.classList.toggle("-translate-x-full");
+      backdrop.classList.toggle("hidden");
+    }
+
+    function toggleDesktopSidebar() {
+      const sidebar = document.getElementById("left-sidebar");
+      const icon = document.getElementById("desktop-collapse-icon");
+      sidebarCollapsed = !sidebarCollapsed;
+
+      if (sidebarCollapsed) {
+        sidebar.classList.remove("w-64");
+        sidebar.classList.add("w-16");
+        document.querySelectorAll(".sidebar-label").forEach(el => el.classList.add("hidden"));
+        icon.classList.replace("fa-angles-left", "fa-angles-right");
+      } else {
+        sidebar.classList.remove("w-16");
+        sidebar.classList.add("w-64");
+        document.querySelectorAll(".sidebar-label").forEach(el => el.classList.remove("hidden"));
+        icon.classList.replace("fa-angles-right", "fa-angles-left");
+      }
+      setTimeout(renderLivePreview, 220);
+    }
+
+    function switchInspectorTab(tabKey) {
+      document.querySelectorAll(".itab-panel").forEach(p => p.classList.add("hidden"));
+      const panel = document.getElementById("itab-" + tabKey);
+      if (panel) panel.classList.remove("hidden");
+
+      document.querySelectorAll(".itab-btn").forEach(btn => {
+        const active = btn.dataset.itab === tabKey;
+        btn.className = active
+          ? "itab-btn py-2 px-1 rounded-xl text-[10px] font-bold bg-emerald-900 text-white shadow-xs flex flex-col items-center justify-center gap-0.5 transition"
+          : "itab-btn py-2 px-1 rounded-xl text-[10px] font-semibold text-slate-600 hover:bg-white flex flex-col items-center justify-center gap-0.5 transition";
+      });
+    }
+
+    // =========================================================================
+    // 7B. PEMECAH TEKS SHOLAWAT / DZIKIR PER BARIS (SMART PARSER + GEMINI AI)
+    // =========================================================================
+    function isArabicLine(str) {
+      return /[\u0600-\u06FF]/.test(str);
+    }
+
+    function loadSampleSholawatBulk() {
+      const sample = [
+        "يَا نَبِي سَلَامٌ عَلَيْكَ",
+        "Ya Nabi salam 'alaika",
+        "Wahai Nabi, salam sejahtera semoga tercurah kepadamu",
+        "",
+        "يَا رَسُول سَلَامٌ عَلَيْكَ",
+        "Ya Rasul salam 'alaika",
+        "Wahai Rasul, salam sejahtera semoga tercurah kepadamu",
+        "",
+        "يَا حَبِيب سَلَامٌ عَلَيْكَ",
+        "Ya Habib salam 'alaika",
+        "Wahai Kekasih Allah, salam sejahtera semoga tercurah kepadamu",
+        "",
+        "صَلَوَاتُ اللَّهِ عَلَيْكَ",
+        "Sholawatullahi 'alaika",
+        "Sholawat Allah semoga senantiasa tercurah kepadamu"
+      ].join("\n");
+
+      document.getElementById("bulk-lyrics-input").value = sample;
+      splitBulkTextSmart();
+    }
+
+    function splitBulkTextSmart() {
+      const raw = document.getElementById("bulk-lyrics-input").value || "";
+      const mode = document.getElementById("bulk-parse-mode").value;
+      const rawLines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+
+      if (rawLines.length === 0) {
+        showToast("Teks Kosong", "Silakan tempelkan teks sholawat atau dzikir terlebih dahulu.");
+        return;
+      }
+
+      const slides = [];
+
+      if (mode === "arabic-lines") {
+        rawLines.forEach(line => {
+          slides.push({ arabic: line, latin: "", translation: "" });
+        });
+      } else if (mode === "triplet") {
+        for (let i = 0; i < rawLines.length; i += 3) {
+          slides.push({
+            arabic: rawLines[i] || "",
+            latin: rawLines[i + 1] || "",
+            translation: rawLines[i + 2] || ""
+          });
+        }
+      } else if (mode === "pair") {
+        for (let i = 0; i < rawLines.length; i += 2) {
+          slides.push({
+            arabic: rawLines[i] || "",
+            latin: "",
+            translation: rawLines[i + 1] || ""
+          });
+        }
+      } else {
+        const hasAnyArabic = rawLines.some(l => isArabicLine(l));
+        if (!hasAnyArabic) {
+          rawLines.forEach(line => slides.push({ arabic: line, latin: "", translation: "" }));
+        } else {
+          let current = null;
+          rawLines.forEach(line => {
+            if (isArabicLine(line)) {
+              if (current) slides.push(current);
+              current = { arabic: line, latin: "", translation: "" };
+            } else {
+              if (!current) {
+                current = { arabic: "", latin: line, translation: "" };
+              } else if (!current.latin) {
+                current.latin = line;
+              } else if (!current.translation) {
+                current.translation = line;
+              } else {
+                current.translation += " " + line;
+              }
+            }
+          });
+          if (current) slides.push(current);
+        }
+      }
+
+      lyricSlides = slides;
+      renderSlidesList();
+      if (lyricSlides.length > 0) {
+        selectSlide(0);
+        showToast("Berhasil Dibagi", `${lyricSlides.length} baris/slide siap diedit & diekspor.`);
+      }
+    }
+
+    async function splitBulkTextWithAI() {
+      const raw = (document.getElementById("bulk-lyrics-input").value || "").trim();
+      if (!raw) {
+        showToast("Teks Kosong", "Tempelkan lirik sholawat atau dzikir sebelum menggunakan AI.");
+        return;
+      }
+
+      const style = document.getElementById("ai-split-style").value;
+      const btn = document.getElementById("btn-ai-split");
+      const label = document.getElementById("btn-ai-split-label");
+      btn.disabled = true;
+      label.textContent = "AI Memproses...";
+
+      const styleInstruction = style === "reels"
+        ? "Bagi menjadi potongan pendek per frasa/baris agar nyaman dibaca pada subtitle video vertikal Reels/TikTok (maksimal 1 baris singkat per slide)."
+        : style === "dzikir"
+        ? "Bagi per satu kalimat dzikir atau doa yang utuh beserta transliterasi Latin dan terjemahan Indonesianya jika tersedia."
+        : "Bagi per bait syair/qasidah sholawat secara seimbang dan berirama.";
+
+      const systemPrompt = `Anda adalah spesialis tipografi Arab dan editor konten Islami dari Shautuna Studio.
+Tugas Anda adalah memecah teks sholawat, dzikir, atau doa yang ditempel pengguna menjadi array baris/slide untuk desain grafis & video.
+ATURAN WAJIB:
+1. DILARANG KERAS mengubah, menambah, atau mengurangi satu huruf pun atau harakat dari teks Arab asli pengguna. Pertahankan teks Arab persis seperti aslinya.
+2. ${styleInstruction}
+3. Jika teks masukan hanya berisi bahasa Arab, biarkan field "latin" dan "translation" sebagai string kosong "". Jika masukan sudah menyertakan Latin dan/atau terjemahan, pasangkan dengan baris Arab yang sesuai.`;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: "Pecah teks berikut menjadi daftar baris/slide:\n\n" + raw }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                arabic: { type: "STRING" },
+                latin: { type: "STRING" },
+                translation: { type: "STRING" }
+              },
+              required: ["arabic", "latin", "translation"]
+            }
+          }
+        }
+      };
+
+      try {
+        let response = null;
+        const delays = [1000, 2000, 4000];
+        for (let attempt = 0; attempt <= delays.length; attempt++) {
+          response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (response.ok || attempt === delays.length) break;
+          await new Promise(r => setTimeout(r, delays[attempt]));
+        }
+
+        if (!response || !response.ok) throw new Error("Gagal terhubung ke layanan AI");
+
+        const result = await response.json();
+        const jsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parsed = JSON.parse(jsonText || "[]");
+
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          lyricSlides = parsed;
+          renderSlidesList();
+          selectSlide(0);
+          showToast("AI Selesai Membagi", `Tersusun menjadi ${lyricSlides.length} baris tanpa mengubah teks Arab asli.`);
+        } else {
+          splitBulkTextSmart();
+        }
+      } catch (err) {
+        splitBulkTextSmart();
+        showToast("Mode Otomatis Digunakan", "Teks berhasil dibagi per baris secara lokal.");
+      } finally {
+        btn.disabled = false;
+        label.textContent = "AI Bagi Lirik";
+      }
+    }
+
+    function renderSlidesList() {
+      const container = document.getElementById("slides-list-container");
+      const countBadge = document.getElementById("slide-count-badge");
+      const exportAllBtn = document.getElementById("btn-export-all-slides");
+      const previewNav = document.getElementById("preview-slide-nav");
+
+      if (countBadge) countBadge.textContent = lyricSlides.length;
+
+      if (lyricSlides.length === 0) {
+        if (exportAllBtn) exportAllBtn.classList.add("hidden");
+        if (previewNav) {
+          previewNav.classList.add("hidden");
+          previewNav.classList.remove("flex");
+        }
+        container.innerHTML = `<div class="p-4 rounded-2xl border border-dashed border-slate-300 text-center text-[11px] text-slate-400">
+          Belum ada daftar bait. Tempel teks di atas lalu klik <strong>Bagi Per Baris</strong> atau <strong>AI Bagi Lirik</strong>.
+        </div>`;
+        return;
+      }
+
+      if (exportAllBtn) {
+        exportAllBtn.classList.remove("hidden");
+        exportAllBtn.classList.add("flex");
+      }
+      if (previewNav) {
+        previewNav.classList.remove("hidden");
+        previewNav.classList.add("flex");
+      }
+
+      container.innerHTML = lyricSlides.map((slide, idx) => {
+        const isSelected = idx === activeSlideIndex;
+        return `
+          <div onclick="selectSlide(${idx})"
+            class="cursor-pointer p-3 rounded-2xl border transition ${isSelected ? "border-emerald-700 bg-emerald-50/80 shadow-xs" : "border-slate-200 bg-white hover:border-amber-400"}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${isSelected ? "bg-emerald-900 text-amber-300" : "bg-slate-100 text-slate-600"}">
+                Baris #${idx + 1}
+              </span>
+              <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+                <button type="button" onclick="downloadSingleSlidePNG(${idx})" title="Unduh Baris Ini (PNG)"
+                  class="px-2 py-0.5 rounded-md bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-bold transition">
+                  <i class="fa-solid fa-download"></i> PNG
+                </button>
+                <button type="button" onclick="removeSlide(${idx})" title="Hapus Baris"
+                  class="w-6 h-6 rounded-md hover:bg-red-50 text-slate-400 hover:text-red-600 text-[10px] flex items-center justify-center transition">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+            <p dir="rtl" class="text-right text-base font-bold text-slate-900 truncate" style="font-family: 'Amiri', serif;">
+              ${slide.arabic || "-"}
+            </p>
+            ${slide.latin ? `<p class="text-[11px] font-medium text-emerald-800 truncate mt-0.5">${slide.latin}</p>` : ""}
+            ${slide.translation ? `<p class="text-[10px] text-slate-500 truncate mt-0.5">${slide.translation}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectSlide(idx) {
+      if (idx < 0 || idx >= lyricSlides.length) return;
+      activeSlideIndex = idx;
+      const item = lyricSlides[idx];
+
+      document.getElementById("arabic-input").value = item.arabic || "";
+      document.getElementById("latin-input").value = item.latin || "";
+      document.getElementById("translation-input").value = item.translation || "";
+
+      const indicator = document.getElementById("preview-slide-indicator");
+      if (indicator) indicator.textContent = `${idx + 1} / ${lyricSlides.length}`;
+
+      updateStateFromUI();
+      renderSlidesList();
+    }
+
+    function navigateSlide(delta) {
+      if (lyricSlides.length === 0) return;
+      let next = activeSlideIndex + delta;
+      if (next < 0) next = lyricSlides.length - 1;
+      if (next >= lyricSlides.length) next = 0;
+      selectSlide(next);
+    }
+
+    function removeSlide(idx) {
+      lyricSlides.splice(idx, 1);
+      if (lyricSlides.length === 0) {
+        activeSlideIndex = -1;
+      } else if (activeSlideIndex >= lyricSlides.length) {
+        activeSlideIndex = lyricSlides.length - 1;
+        selectSlide(activeSlideIndex);
+        return;
+      }
+      renderSlidesList();
+    }
+
+    function downloadSingleSlidePNG(idx) {
+      selectSlide(idx);
+      exportTransparentPNG(`Baris-${String(idx + 1).padStart(2, "0")}`);
+    }
+
+    async function exportAllSlidesPNG() {
+      if (lyricSlides.length === 0) return;
+      showToast("Mengekspor Semua Baris", `Mengunduh ${lyricSlides.length} file PNG transparan secara berurutan...`);
+      for (let i = 0; i < lyricSlides.length; i++) {
+        selectSlide(i);
+        await new Promise(r => setTimeout(r, 180));
+        exportTransparentPNG(`Baris-${String(i + 1).padStart(2, "0")}`);
+        await new Promise(r => setTimeout(r, 250));
+      }
+    }
+
+    function syncTextVisibilityToggles(type, isChecked) {
+      if (type === "latin") {
+        document.getElementById("show-latin-toggle").checked = isChecked;
+      } else if (type === "trans") {
+        document.getElementById("show-trans-toggle").checked = isChecked;
+      }
+      updateStateFromUI();
+    }
+
+    function backspaceArabicChar() {
+      const ta = document.getElementById("arabic-input");
+      if (!ta) return;
+      const start = ta.selectionStart || ta.value.length;
+      if (start > 0) {
+        ta.value = ta.value.substring(0, start - 1) + ta.value.substring(start);
+        ta.focus();
+        ta.selectionStart = ta.selectionEnd = start - 1;
+        updateStateFromUI();
+      }
+    }
+
+    function clearAllTexts() {
+      document.getElementById("arabic-input").value = "";
+      document.getElementById("latin-input").value = "";
+      document.getElementById("translation-input").value = "";
+      updateStateFromUI();
+    }
+
+    // =========================================================================
+    // 8. SINKRONISASI STATE & PRESET WARNA
+    // =========================================================================
+    function setTextAlign(alignVal) {
+      studioState.textAlign = alignVal;
+      document.querySelectorAll(".align-btn").forEach(btn => {
+        const active = btn.dataset.align === alignVal;
+        btn.className = active
+          ? "align-btn py-1 rounded-lg text-xs bg-white text-emerald-900 font-bold shadow-xs"
+          : "align-btn py-1 rounded-lg text-xs text-slate-600 hover:bg-white";
+      });
+      renderLivePreview();
+    }
+
+    function applyColorPreset(preset) {
+      if (preset === "gold") {
+        studioState.fillMode = "gold-metallic";
+        studioState.primaryColor = "#D97706";
+        studioState.secondaryColor = "#FDE68A";
+      } else if (preset === "silver") {
+        studioState.fillMode = "silver-metallic";
+        studioState.primaryColor = "#94A3B8";
+        studioState.secondaryColor = "#F1F5F9";
+      } else if (preset === "emerald") {
+        studioState.fillMode = "solid";
+        studioState.primaryColor = "#065F46";
+      } else if (preset === "royal") {
+        studioState.fillMode = "solid";
+        studioState.primaryColor = "#1E3A8A";
+      } else if (preset === "white") {
+        studioState.fillMode = "solid";
+        studioState.primaryColor = "#FFFFFF";
+      } else if (preset === "black") {
+        studioState.fillMode = "solid";
+        studioState.primaryColor = "#0F172A";
+      } else if (preset === "gradient-eg") {
+        studioState.fillMode = "gradient";
+        studioState.primaryColor = "#064E3B";
+        studioState.secondaryColor = "#D97706";
+      }
+      syncUIFromState();
+      renderLivePreview();
+    }
+
+    function syncUIFromState() {
+      document.getElementById("arabic-font-select").value = studioState.arabicFont;
+      document.getElementById("arabic-size").value = studioState.arabicSize;
+      document.getElementById("arabic-weight").value = studioState.arabicWeight;
+      document.getElementById("arabic-line-height").value = studioState.lineHeight;
+      document.getElementById("show-latin-toggle").checked = studioState.showLatin;
+      const quickLatin = document.getElementById("show-latin-quick");
+      if (quickLatin) quickLatin.checked = studioState.showLatin;
+      document.getElementById("latin-font-select").value = studioState.latinFont;
+      document.getElementById("latin-size").value = studioState.latinSize;
+      document.getElementById("latin-spacing").value = studioState.latinSpacing;
+      document.getElementById("latin-gap").value = studioState.latinGap;
+      document.getElementById("latin-color").value = studioState.latinColor;
+
+      document.getElementById("show-trans-toggle").checked = studioState.showTranslation;
+      const quickTrans = document.getElementById("show-trans-quick");
+      if (quickTrans) quickTrans.checked = studioState.showTranslation;
+      document.getElementById("trans-font-select").value = studioState.transFont;
+      document.getElementById("trans-style-select").value = studioState.transStyle;
+      document.getElementById("trans-size").value = studioState.transSize;
+      document.getElementById("trans-gap").value = studioState.transGap;
+      document.getElementById("trans-max-width").value = studioState.transMaxWidth;
+      document.getElementById("trans-color").value = studioState.transColor;
+
+      document.getElementById("fill-mode").value = studioState.fillMode;
+      document.getElementById("color-primary").value = studioState.primaryColor;
+      document.getElementById("color-secondary").value = studioState.secondaryColor;
+      const embossEl = document.getElementById("fx-emboss-on");
+      if (embossEl) embossEl.checked = studioState.embossOn;
+
+      updateLabelsOnly();
+    }
+
+    function updateLabelsOnly() {
+      document.getElementById("val-arabic-size").textContent = studioState.arabicSize + "px";
+      document.getElementById("val-arabic-weight").textContent = studioState.arabicWeight;
+      document.getElementById("val-line-height").textContent = studioState.lineHeight;
+      document.getElementById("val-latin-size").textContent = studioState.latinSize + "px";
+      document.getElementById("val-latin-spacing").textContent = studioState.latinSpacing + "px";
+      document.getElementById("val-latin-gap").textContent = studioState.latinGap + "px";
+      document.getElementById("val-trans-size").textContent = studioState.transSize + "px";
+      document.getElementById("val-trans-gap").textContent = studioState.transGap + "px";
+      document.getElementById("val-trans-width").textContent = studioState.transMaxWidth + "%";
+      document.getElementById("hex-primary").textContent = studioState.primaryColor.toUpperCase();
+      document.getElementById("hex-secondary").textContent = studioState.secondaryColor.toUpperCase();
+      document.getElementById("hex-latin").textContent = studioState.latinColor.toUpperCase();
+      document.getElementById("hex-trans").textContent = studioState.transColor.toUpperCase();
+      document.getElementById("val-stroke-w").textContent = studioState.strokeWidth + "px";
+      document.getElementById("val-shadow-blur").textContent = studioState.shadowBlur;
+      document.getElementById("val-shadow-y").textContent = studioState.shadowY;
+      document.getElementById("val-3d-depth").textContent = studioState.extrude3dDepth + "px";
+      document.getElementById("val-glow-size").textContent = studioState.glowSize;
+    }
+
+    function updateStateFromUI() {
+      studioState.arabicText = document.getElementById("arabic-input").value;
+      studioState.latinText = document.getElementById("latin-input").value;
+      studioState.translationText = document.getElementById("translation-input").value;
+
+      if (activeSlideIndex >= 0 && lyricSlides[activeSlideIndex]) {
+        lyricSlides[activeSlideIndex].arabic = studioState.arabicText;
+        lyricSlides[activeSlideIndex].latin = studioState.latinText;
+        lyricSlides[activeSlideIndex].translation = studioState.translationText;
+      }
+
+      studioState.arabicFont = document.getElementById("arabic-font-select").value;
+      studioState.arabicSize = parseInt(document.getElementById("arabic-size").value, 10);
+      studioState.arabicWeight = document.getElementById("arabic-weight").value;
+      studioState.lineHeight = parseFloat(document.getElementById("arabic-line-height").value);
+
+      studioState.showLatin = document.getElementById("show-latin-toggle").checked;
+      const quickLatin = document.getElementById("show-latin-quick");
+      if (quickLatin) quickLatin.checked = studioState.showLatin;
+      studioState.latinFont = document.getElementById("latin-font-select").value;
+      studioState.latinSize = parseInt(document.getElementById("latin-size").value, 10);
+      studioState.latinSpacing = parseFloat(document.getElementById("latin-spacing").value);
+      studioState.latinGap = parseInt(document.getElementById("latin-gap").value, 10);
+      studioState.latinColor = document.getElementById("latin-color").value;
+
+      studioState.showTranslation = document.getElementById("show-trans-toggle").checked;
+      const quickTrans = document.getElementById("show-trans-quick");
+      if (quickTrans) quickTrans.checked = studioState.showTranslation;
+      studioState.transFont = document.getElementById("trans-font-select").value;
+      studioState.transStyle = document.getElementById("trans-style-select").value;
+      studioState.transSize = parseInt(document.getElementById("trans-size").value, 10);
+      studioState.transGap = parseInt(document.getElementById("trans-gap").value, 10);
+      studioState.transMaxWidth = parseInt(document.getElementById("trans-max-width").value, 10);
+      studioState.transColor = document.getElementById("trans-color").value;
+
+      studioState.fillMode = document.getElementById("fill-mode").value;
+      studioState.primaryColor = document.getElementById("color-primary").value;
+      studioState.secondaryColor = document.getElementById("color-secondary").value;
+
+      studioState.strokeOn = document.getElementById("fx-stroke-on").checked;
+      studioState.strokeWidth = parseInt(document.getElementById("fx-stroke-width").value, 10);
+      studioState.strokeColor = document.getElementById("fx-stroke-color").value;
+
+      studioState.shadowOn = document.getElementById("fx-shadow-on").checked;
+      studioState.shadowBlur = parseInt(document.getElementById("fx-shadow-blur").value, 10);
+      studioState.shadowY = parseInt(document.getElementById("fx-shadow-y").value, 10);
+      studioState.shadowColor = document.getElementById("fx-shadow-color").value;
+
+      studioState.extrude3dOn = document.getElementById("fx-3d-on").checked;
+      studioState.extrude3dDepth = parseInt(document.getElementById("fx-3d-depth").value, 10);
+      studioState.extrude3dColor = document.getElementById("fx-3d-color").value;
+
+      studioState.glowOn = document.getElementById("fx-glow-on").checked;
+      studioState.glowSize = parseInt(document.getElementById("fx-glow-size").value, 10);
+      studioState.glowColor = document.getElementById("fx-glow-color").value;
+
+      studioState.embossOn = document.getElementById("fx-emboss-on").checked;
+
+      updateLabelsOnly();
+      renderLivePreview();
+    }
+
+    // =========================================================================
+    // 9. ENGINE RENDERING CANVAS HIGH-DPI & TRANSPARENT PNG
+    // =========================================================================
+    function wrapParagraphLines(ctx, text, maxWidth) {
+      if (!text || !text.trim()) return [];
+      const paragraphs = text.split(/\r?\n/);
+      const resultLines = [];
+
+      paragraphs.forEach(para => {
+        const words = para.trim().split(/\s+/);
+        if (!words[0]) return;
+        let currentLine = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const testLine = currentLine + " " + words[i];
+          if (ctx.measureText(testLine).width <= maxWidth) {
+            currentLine = testLine;
+          } else {
+            resultLines.push(currentLine);
+            currentLine = words[i];
+          }
+        }
+        resultLines.push(currentLine);
+      });
+
+      return resultLines;
+    }
+
+    function createFillStyle(ctx, width, height, yTop, yBottom) {
+      const top = typeof yTop === "number" ? yTop : 0;
+      const bottom = typeof yBottom === "number" ? yBottom : height;
+      if (studioState.fillMode === "gold-metallic") {
+        const grad = ctx.createLinearGradient(0, top, 0, bottom);
+        grad.addColorStop(0.0, "#FDE68A");
+        grad.addColorStop(0.32, "#F59E0B");
+        grad.addColorStop(0.55, "#FEF3C7");
+        grad.addColorStop(0.8, "#B45309");
+        grad.addColorStop(1.0, "#FBBF24");
+        return grad;
+      }
+      if (studioState.fillMode === "silver-metallic") {
+        const grad = ctx.createLinearGradient(0, top, 0, bottom);
+        grad.addColorStop(0.0, "#FFFFFF");
+        grad.addColorStop(0.35, "#CBD5E1");
+        grad.addColorStop(0.55, "#F8FAFC");
+        grad.addColorStop(0.82, "#64748B");
+        grad.addColorStop(1.0, "#E2E8F0");
+        return grad;
+      }
+      if (studioState.fillMode === "gradient") {
+        const grad = ctx.createLinearGradient(0, top, width, bottom);
+        grad.addColorStop(0, studioState.primaryColor);
+        grad.addColorStop(1, studioState.secondaryColor);
+        return grad;
+      }
+      return studioState.primaryColor;
+    }
+
+    function renderArabicLinesBlock(ctx, arabicLines, anchorX, startY, arLineHeightPx, scaleFactor, canvasWidth, canvasHeight, alignMode) {
+      ctx.save();
+      ctx.direction = "rtl";
+      ctx.textAlign = alignMode;
+      ctx.textBaseline = "middle";
+      if ("textRendering" in ctx) ctx.textRendering = "optimizeLegibility";
+      const arFontSize = Math.round(studioState.arabicSize * scaleFactor);
+      ctx.font = `${studioState.arabicWeight} ${arFontSize}px "${studioState.arabicFont}", serif`;
+
+      arabicLines.forEach((line, i) => {
+        const rx = Math.round(anchorX);
+        const y = Math.round(startY + i * arLineHeightPx);
+        const lineTop = y - arFontSize * 0.55;
+        const lineBottom = y + arFontSize * 0.55;
+
+        if (studioState.extrude3dOn) {
+          const depth = Math.max(1, Math.round(studioState.extrude3dDepth * scaleFactor));
+          ctx.fillStyle = studioState.extrude3dColor;
+          for (let d = depth; d >= 1; d--) {
+            ctx.fillText(line, Math.round(rx + d * 0.6), y + d);
+          }
+        }
+
+        ctx.save();
+        if (studioState.glowOn) {
+          ctx.shadowColor = studioState.glowColor;
+          ctx.shadowBlur = studioState.glowSize * scaleFactor;
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = 0;
+        } else if (studioState.shadowOn) {
+          ctx.shadowColor = studioState.shadowColor + "88";
+          ctx.shadowBlur = studioState.shadowBlur * scaleFactor;
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = Math.round(studioState.shadowY * scaleFactor);
+        }
+
+        if (studioState.strokeOn) {
+          ctx.lineJoin = "round";
+          ctx.miterLimit = 2;
+          ctx.lineWidth = studioState.strokeWidth * scaleFactor;
+          ctx.strokeStyle = studioState.strokeColor;
+          ctx.strokeText(line, rx, y);
+        }
+
+        ctx.fillStyle = createFillStyle(ctx, canvasWidth, canvasHeight, lineTop, lineBottom);
+        ctx.fillText(line, rx, y);
+        ctx.restore();
+
+        // Emboss bersih menggunakan offscreen mask tunggal agar tidak menimbulkan titik putih pada sambungan huruf Arab
+        if (studioState.embossOn) {
+          const maskCanvas = document.createElement("canvas");
+          maskCanvas.width = canvasWidth;
+          maskCanvas.height = canvasHeight;
+          const mCtx = maskCanvas.getContext("2d");
+          mCtx.direction = "rtl";
+          mCtx.textAlign = alignMode;
+          mCtx.textBaseline = "middle";
+          mCtx.font = ctx.font;
+
+          // Gambar bentuk dasar solid (alpha = 1 penuh, tanpa tumpang-tindih sambungan)
+          mCtx.fillStyle = "#FFFFFF";
+          mCtx.fillText(line, rx, y);
+
+          // Potong bagian bawah untuk menyisakan kilau halus hanya di tepi atas huruf
+          mCtx.globalCompositeOperation = "destination-out";
+          mCtx.fillStyle = "#000000";
+          mCtx.fillText(line, rx, y + Math.max(1, Math.round(1.5 * scaleFactor)));
+
+          ctx.save();
+          ctx.globalAlpha = 0.28;
+          ctx.drawImage(maskCanvas, 0, 0);
+          ctx.restore();
+        }
+      });
+      ctx.restore();
+    }
+
+    function drawTypographyScene(ctx, canvasWidth, canvasHeight, scaleFactor, contentMode) {
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+      if ("textRendering" in ctx) ctx.textRendering = "optimizeLegibility";
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      const isArabicOnlyLayout = studioState.compositionLayout === "arabic-only";
+      const isTwoColumn = studioState.compositionLayout === "two-column";
+
+      const includeLatin = !isArabicOnlyLayout && (contentMode === "all" || contentMode === "arabic-latin") && studioState.showLatin && studioState.latinText.trim() !== "";
+      const includeTrans = !isArabicOnlyLayout && (contentMode === "all" || contentMode === "arabic-trans") && studioState.showTranslation && studioState.translationText.trim() !== "";
+
+      const arFontSize = Math.round(studioState.arabicSize * scaleFactor);
+      const latFontSize = Math.round(studioState.latinSize * scaleFactor);
+      const trFontSize = Math.round(studioState.transSize * scaleFactor);
+      const latGap = Math.round(studioState.latinGap * scaleFactor);
+      const trGap = Math.round(studioState.transGap * scaleFactor);
+
+      const arabicLines = (studioState.arabicText || " ").split("\n");
+      const arLineHeightPx = arFontSize * studioState.lineHeight;
+      const trLineHeightPx = trFontSize * 1.45;
+
+      // MODE DUA KOLOM: Kiri = Latin + Terjemahan, Kanan = Teks Arab
+      if (isTwoColumn && (includeLatin || includeTrans)) {
+        const rightAnchorX = Math.round(canvasWidth * 0.93);
+        const leftAnchorX = Math.round(canvasWidth * 0.07);
+        const colMaxW = canvasWidth * 0.41;
+
+        const totalArabicHeight = arabicLines.length * arLineHeightPx;
+        const startArY = (canvasHeight - totalArabicHeight) / 2 + arLineHeightPx * 0.5;
+        renderArabicLinesBlock(ctx, arabicLines, rightAnchorX, startArY, arLineHeightPx, scaleFactor, canvasWidth, canvasHeight, "right");
+
+        ctx.save();
+        ctx.font = `${studioState.transStyle} 500 ${trFontSize}px "${studioState.transFont}", serif`;
+        const transLines = includeTrans ? wrapParagraphLines(ctx, studioState.translationText, colMaxW) : [];
+        ctx.restore();
+
+        const leftH = (includeLatin ? latFontSize * 1.3 : 0) + (includeTrans && transLines.length > 0 ? trGap + transLines.length * trLineHeightPx : 0);
+        let leftY = (canvasHeight - leftH) / 2 + latFontSize * 0.5;
+
+        if (includeLatin) {
+          ctx.save();
+          ctx.direction = "ltr";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.font = `600 ${latFontSize}px "${studioState.latinFont}", sans-serif`;
+          ctx.fillStyle = studioState.latinColor;
+          ctx.fillText(studioState.latinText, leftAnchorX, Math.round(leftY));
+          ctx.restore();
+          leftY += latFontSize * 0.8 + trGap;
+        }
+
+        if (includeTrans && transLines.length > 0) {
+          ctx.save();
+          ctx.direction = "ltr";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.font = `${studioState.transStyle} 500 ${trFontSize}px "${studioState.transFont}", serif`;
+          ctx.fillStyle = studioState.transColor;
+          transLines.forEach((line, idx) => {
+            ctx.fillText(line, leftAnchorX, Math.round(leftY + idx * trLineHeightPx));
+          });
+          ctx.restore();
+        }
+        return;
+      }
+
+      // MODE ATAS – BAWAH (STACKED LAYOUT)
+      const anchorX = Math.round(studioState.textAlign === "left"
+        ? canvasWidth * 0.08
+        : studioState.textAlign === "right"
+        ? canvasWidth * 0.92
+        : canvasWidth * 0.5);
+
+      ctx.save();
+      ctx.font = `${studioState.transStyle} 500 ${trFontSize}px "${studioState.transFont}", serif`;
+      const maxTransW = canvasWidth * (studioState.transMaxWidth / 100);
+      const transLines = includeTrans ? wrapParagraphLines(ctx, studioState.translationText, maxTransW) : [];
+      ctx.restore();
+
+      const totalArabicHeight = arabicLines.length * arLineHeightPx;
+      const totalLatinHeight = includeLatin ? (latGap + latFontSize * 1.2) : 0;
+      const totalTransHeight = (includeTrans && transLines.length > 0) ? (trGap + transLines.length * trLineHeightPx) : 0;
+      const totalBlockHeight = totalArabicHeight + totalLatinHeight + totalTransHeight;
+
+      let currentY = (canvasHeight - totalBlockHeight) / 2 + arLineHeightPx * 0.5;
+
+      renderArabicLinesBlock(ctx, arabicLines, anchorX, currentY, arLineHeightPx, scaleFactor, canvasWidth, canvasHeight, studioState.textAlign);
+      currentY += totalArabicHeight - arLineHeightPx * 0.5;
+
+      if (includeLatin) {
+        currentY += latGap + latFontSize * 0.5;
+        ctx.save();
+        ctx.direction = "ltr";
+        ctx.textAlign = studioState.textAlign;
+        ctx.textBaseline = "middle";
+        ctx.font = `600 ${latFontSize}px "${studioState.latinFont}", sans-serif`;
+        ctx.fillStyle = studioState.latinColor;
+        if ("letterSpacing" in ctx) {
+          ctx.letterSpacing = `${studioState.latinSpacing * scaleFactor}px`;
+        }
+        ctx.fillText(studioState.latinText, anchorX, Math.round(currentY));
+        ctx.restore();
+        currentY += latFontSize * 0.5;
+      }
+
+      if (includeTrans && transLines.length > 0) {
+        currentY += trGap + trLineHeightPx * 0.5;
+        ctx.save();
+        ctx.direction = "ltr";
+        ctx.textAlign = studioState.textAlign;
+        ctx.textBaseline = "middle";
+        ctx.font = `${studioState.transStyle} 500 ${trFontSize}px "${studioState.transFont}", serif`;
+        ctx.fillStyle = studioState.transColor;
+        transLines.forEach((line, idx) => {
+          ctx.fillText(line, anchorX, Math.round(currentY + idx * trLineHeightPx));
+        });
+        ctx.restore();
+      }
+    }
+
+    function getTargetExportDimensions() {
+      const resEl = document.getElementById("export-resolution");
+      const resChoice = resEl ? resEl.value : "2k";
+      let targetW = 2560;
+      let targetH = 1440;
+
+      if (resChoice === "1080p") { targetW = 1920; targetH = 1080; }
+      else if (resChoice === "2k") { targetW = 2560; targetH = 1440; }
+      else if (resChoice === "4k") { targetW = 3840; targetH = 2160; }
+      else if (resChoice === "square-hd") { targetW = 2048; targetH = 2048; }
+      else if (resChoice === "custom") {
+        const cw = document.getElementById("custom-width");
+        const ch = document.getElementById("custom-height");
+        targetW = Math.max(300, Math.min(8000, parseInt(cw ? cw.value : "2560", 10) || 2560));
+        targetH = Math.max(300, Math.min(8000, parseInt(ch ? ch.value : "1440", 10) || 1440));
+      }
+      return { resChoice, targetW, targetH };
+    }
+
+    function renderLivePreview() {
+      const canvas = document.getElementById("preview-canvas");
+      const stage = document.getElementById("canvas-stage");
+      if (!canvas || !stage) return;
+
+      const { targetW, targetH } = getTargetExportDimensions();
+      const contentEl = document.getElementById("export-content-mode");
+      const contentMode = contentEl ? contentEl.value : "all";
+      const autoFitEl = document.getElementById("export-autofit");
+      const autoFit = autoFitEl ? autoFitEl.checked : false;
+      const marginEl = document.getElementById("export-margin");
+      const margin = marginEl ? (parseInt(marginEl.value, 10) || 0) : 48;
+
+      // Supersampling 2x untuk kerapatan piksel ekstra tajam pada Live Preview
+      const superSample = 2;
+      const virtualW = 1100 * superSample;
+      const virtualH = Math.max(240 * superSample, Math.round(virtualW * (targetH / targetW)));
+
+      const bufferCanvas = document.createElement("canvas");
+      bufferCanvas.width = virtualW;
+      bufferCanvas.height = virtualH;
+      const bufferCtx = bufferCanvas.getContext("2d");
+
+      drawTypographyScene(bufferCtx, virtualW, virtualH, superSample, contentMode);
+
+      const scaledMargin = Math.round(margin * (virtualW / targetW));
+      const composed = autoFit ? trimTransparentBounds(bufferCanvas, scaledMargin) : bufferCanvas;
+
+      const dpr = Math.max(window.devicePixelRatio || 1, 2.5);
+      const maxStageW = Math.max(220, stage.clientWidth - 28);
+      const maxStageH = Math.max(150, stage.clientHeight - 24);
+      const fitScale = Math.min(maxStageW / (composed.width / superSample), maxStageH / (composed.height / superSample), 1.35);
+
+      const displayW = Math.max(60, Math.round((composed.width / superSample) * fitScale));
+      const displayH = Math.max(40, Math.round((composed.height / superSample) * fitScale));
+
+      canvas.width = Math.round(displayW * dpr);
+      canvas.height = Math.round(displayH * dpr);
+      canvas.style.width = displayW + "px";
+      canvas.style.height = displayH + "px";
+
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(composed, 0, 0, canvas.width, canvas.height);
+
+      const dimBadge = document.getElementById("preview-dim-badge");
+      if (dimBadge) {
+        dimBadge.textContent = autoFit ? `${targetW}×${targetH} (Auto-Fit)` : `${targetW}×${targetH}px`;
+      }
+    }
+
+    // =========================================================================
+    // 10. TRANSPARENT PNG GENERATOR (1080P / 2K / 4K / CUSTOM + AUTO-FIT)
+    // =========================================================================
+    function toggleCustomResInputs() {
+      const val = document.getElementById("export-resolution").value;
+      const box = document.getElementById("custom-res-box");
+      if (val === "custom") {
+        box.classList.remove("hidden");
+        box.classList.add("grid");
+      } else {
+        box.classList.add("hidden");
+        box.classList.remove("grid");
+      }
+    }
+
+    function quickExportPreset(resKey) {
+      document.getElementById("export-resolution").value = resKey;
+      renderLivePreview();
+      exportTransparentPNG();
+    }
+
+    function trimTransparentBounds(sourceCanvas, marginPx) {
+      const ctx = sourceCanvas.getContext("2d");
+      const w = sourceCanvas.width;
+      const h = sourceCanvas.height;
+      const imgData = ctx.getImageData(0, 0, w, h).data;
+
+      let minX = w, minY = h, maxX = 0, maxY = 0;
+      let found = false;
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const alpha = imgData[(y * w + x) * 4 + 3];
+          if (alpha > 0) {
+            found = true;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      if (!found) return sourceCanvas;
+
+      const cropW = Math.max(10, maxX - minX + 1);
+      const cropH = Math.max(10, maxY - minY + 1);
+
+      const out = document.createElement("canvas");
+      out.width = cropW + marginPx * 2;
+      out.height = cropH + marginPx * 2;
+      const outCtx = out.getContext("2d");
+      outCtx.drawImage(sourceCanvas, minX, minY, cropW, cropH, marginPx, marginPx, cropW, cropH);
+      return out;
+    }
+
+    function exportTransparentPNG(customSuffix) {
+      const { resChoice, targetW, targetH } = getTargetExportDimensions();
+      const contentMode = document.getElementById("export-content-mode").value;
+      const autoFit = document.getElementById("export-autofit").checked;
+      const margin = parseInt(document.getElementById("export-margin").value, 10) || 48;
+
+      const offCanvas = document.createElement("canvas");
+      offCanvas.width = targetW;
+      offCanvas.height = targetH;
+      const offCtx = offCanvas.getContext("2d");
+
+      const scaleFactor = targetW / 1100;
+      drawTypographyScene(offCtx, targetW, targetH, scaleFactor, contentMode);
+
+      const finalCanvas = autoFit ? trimTransparentBounds(offCanvas, margin) : offCanvas;
+
+      finalCanvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+        const prefix = customSuffix ? `ShautunaStudio-Arabic-${customSuffix}` : `ShautunaStudio-Arabic-${resChoice.toUpperCase()}`;
+        link.download = `${prefix}-${stamp}.png`;
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+        if (!customSuffix) {
+          showToast("PNG Transparan Diunduh", `Resolusi ${finalCanvas.width}×${finalCanvas.height}px siap digunakan.`);
+        }
+      }, "image/png");
+    }
+
+    function resetStudioDefaults() {
+      applyIslamicCollectionItem(0);
+      applyColorPreset("gold");
+      setCompositionLayout("stacked");
+      studioState.arabicFont = "Amiri";
+      studioState.arabicSize = 96;
+      studioState.strokeOn = false;
+      studioState.extrude3dOn = false;
+      studioState.glowOn = false;
+      studioState.shadowOn = true;
+      studioState.embossOn = false;
+      syncUIFromState();
+      renderLivePreview();
+      showToast("Reset Berhasil", "Pengaturan editor dikembalikan ke awal.");
+    }
+
+    function showToast(title, msg) {
+      const box = document.getElementById("toast-box");
+      const titleEl = document.getElementById("toast-title");
+      const msgEl = document.getElementById("toast-msg");
+      if (!box || !titleEl || !msgEl) return;
+      titleEl.textContent = title;
+      msgEl.textContent = msg;
+      box.classList.remove("translate-x-full", "opacity-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add("translate-x-full", "opacity-0");
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
